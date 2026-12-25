@@ -77,32 +77,28 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .play-btn-big svg{width:22px;height:22px;fill:#fff}
 .play-btn-big.off{background:rgba(255,255,255,.08);box-shadow:none;cursor:not-allowed;color:var(--text-secondary)}
 .play-btn-big.off svg{fill:var(--text-secondary)}
-.radio-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat-card{background:rgba(0,0,0,.3);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:14px 10px;text-align:center}
+.radio-stats{display:flex;justify-content:center}
+.stat-card{background:rgba(0,0,0,.3);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:14px 10px;text-align:center;max-width:220px;width:100%}
 .stat-value{font-family:'Orbitron';font-size:1.3rem;font-weight:800;color:var(--accent-red);margin-bottom:2px;transition:color .3s}
 .stat-label{font-size:.65rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px}
-.queue-section,.history-section{margin-bottom:32px}
-.queue-list,.history-list{display:flex;flex-direction:column;gap:8px}
-.queue-item,.history-item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(0,0,0,.2);border:1px solid var(--glass-border);border-radius:12px;transition:all .3s}
+.queue-section{margin-bottom:32px}
+.queue-list{display:flex;flex-direction:column;gap:8px}
+.queue-item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(0,0,0,.2);border:1px solid var(--glass-border);border-radius:12px;transition:all .3s}
 .queue-item:hover{border-color:var(--accent-cyan);transform:translateX(4px)}
-.history-item{opacity:.7}
 .queue-number{font-family:'Orbitron';font-size:.9rem;font-weight:800;color:var(--accent-red);width:28px;text-align:center}
-.queue-cover,.history-cover{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;font-size:1.2rem}
-.queue-cover img,.history-cover img{width:100%;height:100%;object-fit:cover}
-.queue-info,.history-info{flex:1;min-width:0}
-.queue-title,.history-title{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.queue-artist,.history-artist{font-size:.75rem;color:var(--text-secondary)}
-.queue-time,.history-time{font-family:'Orbitron';font-size:.75rem;color:var(--text-secondary)}
+.queue-cover{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;font-size:1.2rem}
+.queue-cover img{width:100%;height:100%;object-fit:cover}
+.queue-info{flex:1;min-width:0}
+.queue-title{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue-artist{font-size:.75rem;color:var(--text-secondary)}
+.queue-time{font-family:'Orbitron';font-size:.75rem;color:var(--text-secondary)}
 .empty-state{text-align:center;padding:30px 20px;color:var(--text-secondary);font-size:.85rem;border:1px dashed var(--glass-border);border-radius:12px}
 .bento-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:32px}
-.bento-item{padding:20px;cursor:pointer;display:flex;flex-direction:column;gap:12px}
+.bento-item{padding:24px;cursor:pointer;display:flex;flex-direction:column;gap:16px}
 .bento-item:hover{transform:translateY(-3px)}
-.bento-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--glass-border)}
-.bento-text h3{font-size:.95rem;font-weight:600;font-family:'Inter'}
-.bento-text p{font-size:.75rem;color:var(--text-secondary)}
-.bento-main-site{grid-column:span 2;background:linear-gradient(135deg,rgba(0,240,255,.08),rgba(157,0,255,.08));border-color:rgba(0,240,255,.25)}
-.bento-main-site .bento-icon{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));border:none;color:#000}
-.bento-main-site .bento-text h3{color:var(--accent-cyan)}
+.bento-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--glass-border)}
+.bento-text h3{font-size:1.05rem;font-weight:700;font-family:'Inter'}
+.bento-text p{font-size:.8rem;color:var(--text-secondary)}
 .form-group{margin-bottom:16px}
 .form-label{display:block;font-size:.75rem;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
 .form-input,.form-textarea{width:100%;padding:14px 16px;border:1px solid var(--glass-border);border-radius:var(--radius-sm);background:rgba(255,255,255,.03);color:var(--text-primary);font-family:'Inter';font-size:.95rem;outline:none;transition:all .3s}
@@ -174,7 +170,6 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 @media (max-width:600px){
 .radio-title{font-size:1.6rem}
 .bento-grid{grid-template-columns:1fr}
-.bento-main-site{grid-column:span 1}
 .admin-grid{grid-template-columns:1fr}
 }
 </style>
@@ -225,28 +220,21 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 </div>
 
 <div class="radio-stats">
-<div class="stat-card"><div class="stat-value" id="listenersCount">0</div><div class="stat-label">Слушателей</div></div>
-<div class="stat-card"><div class="stat-value" id="playlistCount">0</div><div class="stat-label">Треков в эфире</div></div>
-<div class="stat-card"><div class="stat-value" id="uptime">00:00</div><div class="stat-label">В эфире</div></div>
+<div class="stat-card"><div class="stat-value" id="uptime">00:00</div><div class="stat-label">В ЭФИРЕ</div></div>
 </div>
 </div>
 
 <section class="queue-section">
-<h2 class="section-title">🔜 СЛЕДУЮЩИЕ В ЭФИРЕ</h2>
-<div class="queue-list" id="queueList"><div class="empty-state">Очередь пуста</div></div>
-</section>
-
-<section class="history-section">
-<h2 class="section-title">📜 ИСТОРИЯ ЭФИРА</h2>
-<div class="history-list" id="historyList"><div class="empty-state">Эфир только начался</div></div>
+<h2 class="section-title">🔜 СЛЕДУЮЩИЙ В ЭФИРЕ</h2>
+<div class="queue-list" id="queueList"><div class="empty-state">Эфир не активен</div></div>
 </section>
 
 <section>
 <h2 class="section-title">⚡ БЫСТРЫЙ ДОСТУП</h2>
 <div class="bento-grid">
-<div class="bento-item glass-panel bento-main-site" onclick="window.location.href='index.html'">
+<div class="bento-item glass-panel" onclick="window.location.href='index.html'">
 <div class="bento-icon">🌐</div>
-<div class="bento-text"><h3>НА ОСНОВНОЙ САЙТ</h3><p>Дискография, дневник, релизы</p></div>
+<div class="bento-text"><h3>Основной сайт</h3><p>Дискография, дневник, релизы</p></div>
 </div>
 <div class="bento-item glass-panel" onclick="navigateTo('discussionsPage');loadDiscussions()">
 <div class="bento-icon">💬</div>
@@ -263,6 +251,10 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 <div class="bento-item glass-panel" onclick="navigateTo('aboutPage')">
 <div class="bento-icon">ℹ️</div>
 <div class="bento-text"><h3>О проекте</h3><p>Узнать больше</p></div>
+</div>
+<div class="bento-item glass-panel" onclick="showAdminLogin()">
+<div class="bento-icon">⚙️</div>
+<div class="bento-text"><h3>Админ-панель</h3><p>Управление эфиром</p></div>
 </div>
 </div>
 </section>
@@ -406,7 +398,6 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 <div class="glass-panel" style="padding:24px;">
 <div class="form-group"><label class="form-label">URL радио-потока (необязательно, Icecast/Shoutcast)</label><input type="text" class="form-input" id="streamUrl" placeholder="https://.../stream"></div>
 <div class="form-group"><label class="form-label">Название станции</label><input type="text" class="form-input" id="stationName" placeholder="EVGENII AI RADIO"></div>
-<div class="form-group"><label class="form-label">Базовое число слушателей</label><input type="number" class="form-input" id="fakeListeners" placeholder="150"></div>
 <button class="btn-primary" onclick="saveStreamSettings()">💾 СОХРАНИТЬ НАСТРОЙКИ</button>
 <div class="form-status" id="streamStatus"></div>
 </div>
@@ -488,8 +479,8 @@ try{ firebase.initializeApp(firebaseConfig); db=firebase.firestore(); }catch(e){
 var TELEGRAM_BOT_TOKEN='8620797853:AAGE9OaW5GIun46NFaGxxGMIUL8LRxPvTrY';
 var TELEGRAM_CHAT_ID='5129595944';
 var isAdminLoggedIn=false;
-var tracksData=[], queueData=[], historyData=[];
-var radioSettings={ streamUrl:'', stationName:'EVGENII AI RADIO', fakeListeners:0, airOn:false, airStartedAt:0 };
+var tracksData=[], queueData=[];
+var radioSettings={ streamUrl:'', stationName:'EVGENII AI RADIO', airOn:false, airStartedAt:0 };
 var isRadioPlaying=false, currentAirIndex=-1;
 var audio=document.getElementById('audioPlayer');
 var visualizerInterval=null;
@@ -566,8 +557,20 @@ function airTick(){
     document.getElementById('playerArtist').textContent=(st.track.subtitle||'EVGENII AI');
     currentAirIndex=st.index;
   }
-  // 3. Статус UI
+  // 3. Следующий трек
+  renderNextTrack(st);
+  // 4. Статус UI
   renderAirUI(st);
+}
+function renderNextTrack(st){
+  var list=document.getElementById('queueList');
+  var pl=getBroadcastPlaylist();
+  if(!radioSettings.airOn || !st || pl.length===0){
+    list.innerHTML='<div class="empty-state">Эфир не активен</div>'; return;
+  }
+  var next=pl[(st.index+1)%pl.length];
+  var cover=next.cover?'<img src="'+next.cover+'">':'🎵';
+  list.innerHTML='<div class="queue-item"><div class="queue-number">1</div><div class="queue-cover">'+cover+'</div><div class="queue-info"><div class="queue-title">'+escapeHtml(next.title)+'</div><div class="queue-artist">'+escapeHtml(next.subtitle||'EVGENII AI')+'</div></div><div class="queue-time">'+(next.duration||'--:--')+'</div></div>';
 }
 function renderAirUI(st){
   var hero=document.getElementById('radioHero');
@@ -576,7 +579,6 @@ function renderAirUI(st){
   var playBtn=document.getElementById('playBtn');
   var label=document.getElementById('npLabel');
   var dot=document.getElementById('npDot');
-  document.getElementById('playlistCount').textContent=getBroadcastPlaylist().length;
   if(radioSettings.airOn && st){
     hero.classList.remove('air-off');
     badge.innerHTML='<span class="live-indicator"><span class="live-dot"></span>В ЭФИРЕ · LIVE</span>';
@@ -594,18 +596,6 @@ function renderAirUI(st){
     label.textContent='Статус';
     dot.style.display='none';
   }
-}
-
-// ============ СЛУШАТЕЛИ (живая имитация) ============
-var listenersBase=-1, listenersCurrent=0;
-function tickListeners(){
-  var base=radioSettings.fakeListeners||0;
-  if(base!==listenersBase){ listenersBase=base; listenersCurrent=base; }
-  if(listenersBase>0){
-    var d=Math.floor(Math.random()*7)-3;
-    listenersCurrent=Math.max(Math.floor(listenersBase*0.5),Math.min(Math.floor(listenersBase*1.6),listenersCurrent+d));
-  } else listenersCurrent=0;
-  document.getElementById('listenersCount').textContent=listenersCurrent;
 }
 
 // ============ ПЛЕЕР (вход в эфир с текущей точки) ============
@@ -635,7 +625,6 @@ function playFromState(st){
     isRadioPlaying=true; currentAirIndex=st.index;
     updatePlayButtons(true); animateVisualizer(true);
     document.getElementById('stickyPlayer').classList.add('visible');
-    addToHistory(st.track);
     toast('🎧 Ты в эфире — играем с текущего момента','ok');
   }).catch(function(e){ toast('⚠️ '+e.message,'err'); });
 }
@@ -657,29 +646,6 @@ function updatePlayButtons(playing){
   document.getElementById('mainPlayIcon').innerHTML=icon;
   document.getElementById('miniPlayIcon').innerHTML=icon;
 }
-function addToHistory(track){
-  historyData.unshift({...track,playedAt:Date.now()});
-  if(historyData.length>20)historyData.pop();
-  renderHistory();
-}
-
-// ============ ОТОБРАЖЕНИЕ ============
-function renderQueue(){
-  var list=document.getElementById('queueList');
-  if(queueData.length===0){ list.innerHTML='<div class="empty-state">Очередь пуста — эфир крутит базу треков</div>'; return; }
-  list.innerHTML=queueData.map(function(t,i){
-    var cover=t.cover?'<img src="'+t.cover+'">':'🎵';
-    return '<div class="queue-item"><div class="queue-number">'+(i+1)+'</div><div class="queue-cover">'+cover+'</div><div class="queue-info"><div class="queue-title">'+escapeHtml(t.title)+'</div><div class="queue-artist">'+escapeHtml(t.subtitle||'EVGENII AI')+'</div></div><div class="queue-time">'+(t.duration||'--:--')+'</div></div>';
-  }).join('');
-}
-function renderHistory(){
-  var list=document.getElementById('historyList');
-  if(historyData.length===0){ list.innerHTML='<div class="empty-state">Эфир только начался</div>'; return; }
-  list.innerHTML=historyData.slice(0,10).map(function(t){
-    var cover=t.cover?'<img src="'+t.cover+'">':'🎵';
-    return '<div class="history-item"><div class="history-cover">'+cover+'</div><div class="history-info"><div class="history-title">'+escapeHtml(t.title)+'</div><div class="history-artist">'+escapeHtml(t.subtitle||'EVGENII AI')+'</div></div><div class="history-time">'+(t.duration||'')+'</div></div>';
-  }).join('');
-}
 
 // ============ ЗАГРУЗКА ДАННЫХ ============
 function loadData(){
@@ -690,7 +656,7 @@ function loadData(){
   },function(e){ console.error('tracks:',e); toast('❌ Ошибка загрузки треков: '+e.code,'err'); });
   db.collection('radioQueue').orderBy('position').onSnapshot(function(s){
     queueData=[]; s.forEach(function(d){ queueData.push({id:d.id,...d.data()}); });
-    renderQueue(); renderAdminQueue();
+    renderAdminQueue();
   },function(e){ console.error('queue:',e); toast('❌ Ошибка загрузки очереди: '+e.code,'err'); });
   db.collection('settings').doc('radio').onSnapshot(function(d){
     if(d.exists){ radioSettings={...radioSettings,...d.data()}; fillAdminAirFields(); }
@@ -701,7 +667,6 @@ function loadData(){
 function fillAdminAirFields(){
   var su=document.getElementById('streamUrl'); if(su) su.value=radioSettings.streamUrl||'';
   var sn=document.getElementById('stationName'); if(sn) sn.value=radioSettings.stationName||'';
-  var fl=document.getElementById('fakeListeners'); if(fl) fl.value=radioSettings.fakeListeners||0;
   var card=document.getElementById('airStatusCard');
   var title=document.getElementById('airStatusTitle');
   var sub=document.getElementById('airStatusSub');
@@ -711,7 +676,6 @@ function fillAdminAirFields(){
     card.classList.add('on'); card.classList.remove('off');
     title.textContent='🟢 ЭФИР ЗАПУЩЕН';
     var since=radioSettings.airStartedAt?Math.floor((Date.now()-radioSettings.airStartedAt)/1000):0;
-    sub.textContent='В эфире: '+fmtHMS(since)+' · Плейлист: '+getBroadcastPlaylist()+' треков'.replace('треков','')+(getBroadcastPlaylist().length)+' треков';
     sub.textContent='В эфире: '+fmtHMS(since)+' · Плейлист: '+getBroadcastPlaylist().length+' треков';
     tog.classList.add('active');
   } else {
@@ -749,9 +713,8 @@ function saveStreamSettings(){
   if(!db) return;
   var url=document.getElementById('streamUrl').value.trim();
   var name=document.getElementById('stationName').value.trim();
-  var listeners=parseInt(document.getElementById('fakeListeners').value)||0;
-  db.collection('settings').doc('radio').set({streamUrl:url,stationName:name,fakeListeners:listeners},{merge:true})
-  .then(function(){ document.getElementById('streamStatus').textContent='✅ Сохранено'; listenersBase=-1; })
+  db.collection('settings').doc('radio').set({streamUrl:url,stationName:name},{merge:true})
+  .then(function(){ document.getElementById('streamStatus').textContent='✅ Сохранено'; })
   .catch(function(e){ document.getElementById('streamStatus').textContent='❌ '+e.code; });
 }
 
@@ -937,8 +900,7 @@ document.getElementById('logoutBtn').addEventListener('click',function(){
   localStorage.removeItem('evgenii_user'); location.reload();
 });
 setInterval(airTick,1000);
-setInterval(tickListeners,4000);
-airTick(); tickListeners();
+airTick();
 </script>
 </body>
 </html>
