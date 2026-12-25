@@ -573,7 +573,6 @@ background: linear-gradient(135deg, #ffcc00, #9d00ff); border: none; color: #000
 }
 .bento-diary .bento-text h3 { color: var(--accent-gold); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bento-diary .bento-text p { color: rgba(255, 204, 0, 0.7); }
-/* === БЛОК РАДИО === */
 .bento-radio {
 grid-column: span 2; background: linear-gradient(135deg, rgba(255, 51, 102, 0.08), rgba(255, 0, 170, 0.08));
 border-color: rgba(255, 51, 102, 0.25); position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -590,14 +589,6 @@ background: linear-gradient(135deg, var(--accent-red), var(--accent-magenta)); b
 }
 .bento-radio .bento-text h3 { color: var(--accent-red); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bento-radio .bento-text p { color: rgba(255, 51, 102, 0.7); }
-.bento-live-badge {
-display: inline-block; font-size: 0.6rem; padding: 2px 8px; background: var(--accent-red); color: #fff;
-border-radius: 4px; font-weight: 800; letter-spacing: 1px; animation: badgePulseRadio 1.5s ease-in-out infinite;
-}
-@keyframes badgePulseRadio {
-0%, 100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.4); }
-50% { box-shadow: 0 0 0 6px rgba(255, 51, 102, 0); }
-}
 .bento-new-badge {
 display: inline-block; font-size: 0.6rem; padding: 2px 8px; background: var(--accent-gold); color: #000;
 border-radius: 4px; font-weight: 800; letter-spacing: 1px; animation: badgePulse 2s ease-in-out infinite;
@@ -605,6 +596,14 @@ border-radius: 4px; font-weight: 800; letter-spacing: 1px; animation: badgePulse
 @keyframes badgePulse {
 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.4); }
 50% { box-shadow: 0 0 0 6px rgba(255, 204, 0, 0); }
+}
+.bento-live-badge {
+display: inline-block; font-size: 0.6rem; padding: 2px 8px; background: var(--accent-red); color: #fff;
+border-radius: 4px; font-weight: 800; letter-spacing: 1px; animation: badgePulseRadio 1.5s ease-in-out infinite;
+}
+@keyframes badgePulseRadio {
+0%, 100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.4); }
+50% { box-shadow: 0 0 0 6px rgba(255, 51, 102, 0); }
 }
 .release-hero {
 position: relative; background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(157, 0, 255, 0.15));
@@ -1119,8 +1118,8 @@ transform: translateY(-2px);
 </div>
 <div class="modal-overlay" id="sectionBlockedModal">
 <div class="modal-content" style="text-align:center;">
-<button class="btn-text" onclick="closeSectionBlockedModal()" style="position:absolute;top:16px;right:16px;font-size:1.2rem;"></button>
-<div style="font-size:3rem;margin-bottom:16px;"></div>
+<button class="btn-text" onclick="closeSectionBlockedModal()" style="position:absolute;top:16px;right:16px;font-size:1.2rem;">✕</button>
+<div style="font-size:3rem;margin-bottom:16px;">🚫</div>
 <div class="modal-header" style="color:var(--accent-gold);">РАЗДЕЛ ВРЕМЕННО НЕДОСТУПЕН</div>
 <p id="sectionBlockedReason" style="color:var(--text-secondary);margin-bottom:24px;line-height:1.6;">Причина не указана.</p>
 <button class="btn-primary" onclick="closeSectionBlockedModal()">ПОНЯТНО</button>
@@ -1229,14 +1228,14 @@ transform: translateY(-2px);
 </div>
 </section>
 <section class="section subscriber-releases">
-<h2 class="section-title"> РЕЛИЗЫ ОТ ПОДПИСЧИКОВ</h2>
+<h2 class="section-title">👥 РЕЛИЗЫ ОТ ПОДПИСЧИКОВ</h2>
 <div class="subscriber-grid" id="subscriberGrid">
 <div class="subscriber-card-empty">Загрузка...</div>
 <div class="subscriber-card-empty">Загрузка...</div>
 </div>
 </section>
 <section class="section">
-<h2 class="section-title">БЫСТРЫЙ ДОСТУП</h2>
+<h2 class="section-title">⚡ БЫСТРЫЙ ДОСТУП</h2>
 <div class="bento-grid">
 <div class="bento-item glass-panel bento-diary" onclick="window.location.href='diary.html'">
 <div class="bento-icon">📔</div>
@@ -1363,6 +1362,14 @@ transform: translateY(-2px);
 <select id="adminTrackType" class="form-select">
 <option value="main">🌟 Основной проект EVGENII AI</option>
 <option value="subscriber">👥 Релиз от подписчика</option>
+</select>
+</div>
+<div class="form-group" style="margin-bottom:0;"><label class="form-label">📡 Где показывать трек *</label>
+<select id="adminTrackPlatform" class="form-select">
+<option value="main">🌐 Только основной сайт</option>
+<option value="radio">📻 Только радио</option>
+<option value="both">🌍 Везде (сайт + радио)</option>
+<option value="ad">📢 Только реклама на радио</option>
 </select>
 </div>
 <button class="btn-primary" id="submitTrackBtn" onclick="addNewRelease()">
@@ -1909,8 +1916,7 @@ if (!db) return;
 db.collection('tracks').orderBy('createdAt', 'desc').onSnapshot(function(snapshot) {
 tracksData = [];
 snapshot.forEach(function(doc) {
-var data = doc.data();
-if (!data.type) data.type = 'main';
+var data = doc.data(); if (!data.type) data.type = 'main';
 var p = data.platform || null;
 // На основном сайте показываем: main, both, и старые треки без поля platform
 if (p === 'main' || p === 'both' || p === null) {
@@ -1928,10 +1934,11 @@ var duration = document.getElementById('adminTrackDuration').value.trim();
 var cover = document.getElementById('adminTrackCover').value.trim();
 var description = document.getElementById('adminTrackDescription').value.trim();
 var type = document.getElementById('adminTrackType').value;
+var platform = document.getElementById('adminTrackPlatform').value;
 var status = document.getElementById('adminTrackStatus');
 if (!title || !file || !duration) { status.textContent = '⚠️ Заполните название, путь к файлу и длительность!'; status.className = 'form-status error'; return; }
 status.textContent = '⏳ Добавление...'; status.className = 'form-status';
-db.collection('tracks').add({ title: title, subtitle: subtitle || 'EVGENII AI', file: file, duration: duration, cover: cover, description: description, type: type, platform: 'main', createdAt: firebase.firestore.FieldValue.serverTimestamp() })
+db.collection('tracks').add({ title: title, subtitle: subtitle || 'EVGENII AI', file: file, duration: duration, cover: cover, description: description, type: type, platform: platform, createdAt: firebase.firestore.FieldValue.serverTimestamp() })
 .then(function() { status.textContent = '✅ Новый релиз успешно добавлен!'; status.className = 'form-status success'; cancelEditTrack(); })
 .catch(function(error) { status.textContent = '❌ Ошибка: ' + error.message; status.className = 'form-status error'; });
 }
@@ -1945,6 +1952,7 @@ document.getElementById('adminTrackDuration').value = track.duration || '';
 document.getElementById('adminTrackCover').value = track.cover || '';
 document.getElementById('adminTrackDescription').value = track.description || '';
 document.getElementById('adminTrackType').value = track.type || 'main';
+document.getElementById('adminTrackPlatform').value = track.platform || 'main';
 var submitBtn = document.getElementById('submitTrackBtn');
 submitBtn.innerHTML = '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg> СОХРАНИТЬ ИЗМЕНЕНИЯ';
 submitBtn.onclick = function() { updateTrack(trackId); };
@@ -1962,6 +1970,7 @@ document.getElementById('adminTrackDuration').value = '';
 document.getElementById('adminTrackCover').value = '';
 document.getElementById('adminTrackDescription').value = '';
 document.getElementById('adminTrackType').value = 'main';
+document.getElementById('adminTrackPlatform').value = 'main';
 var submitBtn = document.getElementById('submitTrackBtn');
 submitBtn.innerHTML = '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> ОПУБЛИКОВАТЬ';
 submitBtn.onclick = addNewRelease;
@@ -1976,10 +1985,11 @@ var duration = document.getElementById('adminTrackDuration').value.trim();
 var cover = document.getElementById('adminTrackCover').value.trim();
 var description = document.getElementById('adminTrackDescription').value.trim();
 var type = document.getElementById('adminTrackType').value;
+var platform = document.getElementById('adminTrackPlatform').value;
 var status = document.getElementById('adminTrackStatus');
 if (!title || !file || !duration) { status.textContent = '⚠️ Заполните обязательные поля!'; status.className = 'form-status error'; return; }
 status.textContent = '⏳ Сохранение...'; status.className = 'form-status';
-db.collection('tracks').doc(trackId).update({ title: title, subtitle: subtitle || 'EVGENII AI', file: file, duration: duration, cover: cover, description: description, type: type })
+db.collection('tracks').doc(trackId).update({ title: title, subtitle: subtitle || 'EVGENII AI', file: file, duration: duration, cover: cover, description: description, type: type, platform: platform })
 .then(function() { status.textContent = '✅ Трек успешно обновлен!'; status.className = 'form-status success'; cancelEditTrack(); })
 .catch(function(error) { status.textContent = '❌ Ошибка: ' + error.message; status.className = 'form-status error'; });
 }
@@ -1994,8 +2004,13 @@ if (tracksData.length === 0) { list.innerHTML = '<div style="text-align:center;c
 list.innerHTML = tracksData.map(function(track, index) {
 var isNew = index === 0 ? '<span style="color:var(--accent-cyan);font-size:0.7rem;margin-left:8px;">[NEW]</span>' : '';
 var typeBadge = track.type === 'subscriber' ? ' <span style="color:var(--accent-gold);font-size:0.7rem;background:rgba(255,204,0,0.1);padding:2px 6px;border-radius:4px;">ПОДПИСЧИК</span>' : ' <span style="color:var(--accent-cyan);font-size:0.7rem;background:rgba(0,240,255,0.1);padding:2px 6px;border-radius:4px;">ОСНОВНОЙ</span>';
+var platformBadge = '';
+if (track.platform === 'radio') platformBadge = ' <span style="color:var(--accent-red);font-size:0.7rem;background:rgba(255,51,102,0.1);padding:2px 6px;border-radius:4px;">📻 РАДИО</span>';
+else if (track.platform === 'both') platformBadge = ' <span style="color:var(--accent-cyan);font-size:0.7rem;background:rgba(0,240,255,0.1);padding:2px 6px;border-radius:4px;">🌍 ВЕЗДЕ</span>';
+else if (track.platform === 'ad') platformBadge = ' <span style="color:var(--accent-gold);font-size:0.7rem;background:rgba(255,204,0,0.1);padding:2px 6px;border-radius:4px;">📢 РЕКЛАМА</span>';
+else platformBadge = ' <span style="color:var(--text-secondary);font-size:0.7rem;background:rgba(255,255,255,0.05);padding:2px 6px;border-radius:4px;">🌐 САЙТ</span>';
 return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);">' +
-'<div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:0.9rem;margin-bottom:4px;">' + escapeHtml(track.title) + isNew + typeBadge + '</div>' +
+'<div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:0.9rem;margin-bottom:4px;">' + escapeHtml(track.title) + isNew + typeBadge + platformBadge + '</div>' +
 '<div style="font-size:0.75rem;color:var(--text-secondary);">' + escapeHtml(track.subtitle || 'EVGENII AI') + ' · ' + track.duration + '</div></div>' +
 '<div style="display:flex;gap:6px;">' +
 '<button class="track-test-btn" onclick="event.stopPropagation(); playTrackById(\'' + track.id + '\')" title="Тест воспроизведения">▶️</button>' +
