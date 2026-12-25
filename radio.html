@@ -99,7 +99,6 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .bento-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--glass-border)}
 .bento-text h3{font-size:1.05rem;font-weight:700;font-family:'Inter'}
 .bento-text p{font-size:.8rem;color:var(--text-secondary)}
-/* Широкая CTA-кнопка основного сайта над сеткой */
 .bento-main-site{grid-column:span 2;flex-direction:row;align-items:center;gap:16px;background:linear-gradient(135deg,rgba(0,240,255,.1),rgba(157,0,255,.1));border-color:rgba(0,240,255,.3)}
 .bento-main-site .bento-icon{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));border:none;color:#000}
 .bento-main-site .bento-text h3{color:var(--accent-cyan)}
@@ -151,7 +150,6 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .admin-tile-desc{font-size:.75rem;color:var(--text-secondary)}
 .admin-sub-view{display:none}
 .admin-sub-view.active{display:block}
-/* === ТУМБЛЕР ЭФИРА === */
 .toggle-switch{position:relative;width:64px;height:34px;background:rgba(255,255,255,.1);border-radius:17px;cursor:pointer;transition:background .3s;flex-shrink:0}
 .toggle-switch.active{background:var(--success)}
 .toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:28px;height:28px;background:#fff;border-radius:50%;transition:transform .3s}
@@ -167,7 +165,6 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .air-toggle-label{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 .admin-btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .admin-btn-row .btn-ghost{flex:1;min-width:140px;justify-content:center}
-/* === TOAST === */
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);padding:12px 24px;background:var(--bg-secondary);border:1px solid var(--glass-border);color:var(--text-primary);border-radius:50px;font-weight:600;font-size:.85rem;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .4s cubic-bezier(.175,.885,.32,1.275);z-index:6000;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.ok{border-color:var(--success);color:var(--success)}
@@ -656,13 +653,25 @@ function updatePlayButtons(playing){
   document.getElementById('miniPlayIcon').innerHTML=icon;
 }
 
-// ============ ЗАГРУЗКА ДАННЫХ ============
+// ============ ЗАГРУЗКА ДАННЫХ (С ФИЛЬТРАЦИЕЙ ПО ПЛАТФОРМЕ) ============
 function loadData(){
   if(!db) return;
+  // 🔹 ИЗМЕНЕНИЕ №1: Фильтрация треков по полю platform
+  // На радио показываем только: radio, both, ad
   db.collection('tracks').orderBy('createdAt','desc').onSnapshot(function(s){
-    tracksData=[]; s.forEach(function(d){ tracksData.push({id:d.id,...d.data()}); });
+    tracksData=[];
+    s.forEach(function(d){
+      var data=d.data();
+      var p=data.platform||null;
+      // Показываем треки с platform: radio, both, ad
+      // Старые треки без поля platform НЕ показываются (они для основного сайта)
+      if(p==='radio'||p==='both'||p==='ad'){
+        tracksData.push({id:d.id,...data});
+      }
+    });
     renderAdminTracks();
   },function(e){ console.error('tracks:',e); toast('❌ Ошибка загрузки треков: '+e.code,'err'); });
+  
   db.collection('radioQueue').orderBy('position').onSnapshot(function(s){
     queueData=[]; s.forEach(function(d){ queueData.push({id:d.id,...d.data()}); });
     renderAdminQueue();
@@ -764,9 +773,13 @@ function addToQueue(trackId){
 // ============ АДМИН: ТРЕКИ ============
 function renderAdminTracks(){
   var list=document.getElementById('adminTracksList'); if(!list) return;
-  if(tracksData.length===0){ list.innerHTML='<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет треков</div>'; return; }
+  if(tracksData.length===0){ list.innerHTML='<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет треков для радио. Добавь новые через форму выше.</div>'; return; }
   list.innerHTML=tracksData.map(function(t){
-    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:.9rem;">'+escapeHtml(t.title)+'</div><div style="font-size:.75rem;color:var(--text-secondary);">'+escapeHtml(t.subtitle||'EVGENII AI')+' · '+(t.duration||'')+'</div></div><div style="display:flex;gap:6px;"><button class="btn-ghost" style="padding:6px 10px;font-size:.75rem;" onclick="addToQueue(\''+t.id+'\')">➕ В очередь</button><button class="btn-ghost danger" style="padding:6px 10px;font-size:.75rem;" onclick="deleteTrack(\''+t.id+'\')">🗑️</button></div></div>';
+    var platformBadge='';
+    if(t.platform==='ad') platformBadge=' <span style="color:var(--accent-gold);font-size:.65rem;background:rgba(255,204,0,.1);padding:2px 6px;border-radius:4px;">РЕКЛАМА</span>';
+    else if(t.platform==='both') platformBadge=' <span style="color:var(--accent-cyan);font-size:.65rem;background:rgba(0,240,255,.1);padding:2px 6px;border-radius:4px;">ВЕЗДЕ</span>';
+    else platformBadge=' <span style="color:var(--accent-red);font-size:.65rem;background:rgba(255,51,102,.1);padding:2px 6px;border-radius:4px;">РАДИО</span>';
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:.9rem;">'+escapeHtml(t.title)+platformBadge+'</div><div style="font-size:.75rem;color:var(--text-secondary);">'+escapeHtml(t.subtitle||'EVGENII AI')+' · '+(t.duration||'')+'</div></div><div style="display:flex;gap:6px;"><button class="btn-ghost" style="padding:6px 10px;font-size:.75rem;" onclick="addToQueue(\''+t.id+'\')">➕ В очередь</button><button class="btn-ghost danger" style="padding:6px 10px;font-size:.75rem;" onclick="deleteTrack(\''+t.id+'\')">🗑️</button></div></div>';
   }).join('');
 }
 function addTrack(){
@@ -774,12 +787,14 @@ function addTrack(){
   var file=document.getElementById('adminTrackFile').value.trim();
   var dur=document.getElementById('adminTrackDuration').value.trim();
   if(!title||!file){ document.getElementById('adminTrackStatus').textContent='⚠️ Название и URL обязательны'; return; }
+  // 🔹 ИЗМЕНЕНИЕ №2: Добавляем поле platform: 'radio' при создании трека
   db.collection('tracks').add({
     title:title, subtitle:document.getElementById('adminTrackSubtitle').value.trim()||'EVGENII AI',
     file:file, cover:document.getElementById('adminTrackCover').value.trim(),
-    duration:dur||'3:00', createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    duration:dur||'3:00', platform:'radio',
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   }).then(function(){
-    document.getElementById('adminTrackStatus').textContent='✅ Добавлено';
+    document.getElementById('adminTrackStatus').textContent='✅ Добавлено (только для радио)';
     ['adminTrackTitle','adminTrackSubtitle','adminTrackFile','adminTrackCover','adminTrackDuration'].forEach(function(id){ document.getElementById(id).value=''; });
   }).catch(function(e){ document.getElementById('adminTrackStatus').textContent='❌ '+e.code; });
 }
