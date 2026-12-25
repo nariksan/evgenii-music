@@ -21,7 +21,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;overflow-x:hidden;line-height:1.6}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;overflow-x:hidden;line-height:1.6;padding-bottom:110px}
 .bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 15% 50%,rgba(255,51,102,.08) 0%,transparent 50%),radial-gradient(circle at 85% 30%,rgba(0,240,255,.08) 0%,transparent 50%),radial-gradient(circle at 50% 80%,rgba(157,0,255,.06) 0%,transparent 50%);animation:meshMove 20s ease-in-out infinite alternate}
 @keyframes meshMove{0%{transform:scale(1)}100%{transform:scale(1.1) rotate(2deg)}}
 .glass-panel{background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius-md);transition:all .3s}
@@ -169,8 +169,18 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .toast.err{border-color:var(--error);color:var(--error)}
 @media (max-width:600px){
 .radio-title{font-size:1.6rem}
-.bento-grid{grid-template-columns:1fr}
+.bento-grid{gap:10px}
+.bento-item{padding:18px}
+.bento-icon{width:44px;height:44px;font-size:1.3rem}
+.bento-text h3{font-size:.95rem}
+.bento-text p{font-size:.75rem}
 .admin-grid{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+.bento-item{padding:14px;gap:12px}
+.bento-icon{width:40px;height:40px;font-size:1.2rem}
+.bento-text h3{font-size:.9rem}
+.bento-text p{font-size:.7rem}
 }
 </style>
 </head>
@@ -537,14 +547,12 @@ function fmtHMS(s){
 
 // ============ ТИК (каждую секунду) ============
 function airTick(){
-  // 1. Таймер эфира (из Firestore, не сбрасывается)
   if(radioSettings.airOn && radioSettings.airStartedAt){
     var s=Math.floor((Date.now()-radioSettings.airStartedAt)/1000);
     document.getElementById('uptime').textContent=fmtHMS(s);
   } else {
     document.getElementById('uptime').textContent='00:00';
   }
-  // 2. Сейчас играет — по часам (как настоящее радио)
   var st=getBroadcastState();
   if(st){
     var remain=Math.ceil(st.durations[st.index]-st.offset);
@@ -557,9 +565,7 @@ function airTick(){
     document.getElementById('playerArtist').textContent=(st.track.subtitle||'EVGENII AI');
     currentAirIndex=st.index;
   }
-  // 3. Следующий трек
   renderNextTrack(st);
-  // 4. Статус UI
   renderAirUI(st);
 }
 function renderNextTrack(st){
@@ -598,7 +604,7 @@ function renderAirUI(st){
   }
 }
 
-// ============ ПЛЕЕР (вход в эфир с текущей точки) ============
+// ============ ПЛЕЕР ============
 function toggleRadio(){
   if(!radioSettings.airOn){ toast('⛔ Эфир сейчас отключён','err'); return; }
   if(isRadioPlaying){ audio.pause(); return; }
@@ -869,7 +875,6 @@ function copyCardNumber(){
 audio.addEventListener('play',function(){ isRadioPlaying=true; updatePlayButtons(true); animateVisualizer(true); });
 audio.addEventListener('pause',function(){ isRadioPlaying=false; updatePlayButtons(false); animateVisualizer(false); });
 audio.addEventListener('ended',function(){
-  // Синхронизация с часами эфира: следующий трек по кругу
   var pl=getBroadcastPlaylist(); if(pl.length===0) return;
   var idx=(currentAirIndex+1)%pl.length;
   var durs=pl.map(function(t){ return parseDuration(t.duration); });
