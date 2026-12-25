@@ -5,238 +5,182 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>EVGENII AI RADIO</title>
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2">
-<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=2">
 <meta name="theme-color" content="#050508">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 :root {
---bg-primary: #050508; --bg-secondary: #0a0a12;
---glass-bg: rgba(255, 255, 255, 0.03); --glass-border: rgba(255, 255, 255, 0.08);
---glass-highlight: rgba(255, 255, 255, 0.12);
---accent-cyan: #00f0ff; --accent-magenta: #ff00aa; --accent-purple: #9d00ff;
---accent-gold: #ffcc00; --accent-red: #ff3366;
---text-primary: #ffffff; --text-secondary: rgba(255, 255, 255, 0.6);
---success: #00ff9d; --error: #ff3366;
---radius-sm: 12px; --radius-md: 20px; --radius-lg: 28px;
---shadow-glow: 0 8px 32px rgba(255, 51, 102, 0.1);
+--bg-primary:#050508; --bg-secondary:#0a0a12;
+--glass-bg:rgba(255,255,255,0.03); --glass-border:rgba(255,255,255,0.08); --glass-highlight:rgba(255,255,255,0.12);
+--accent-cyan:#00f0ff; --accent-magenta:#ff00aa; --accent-purple:#9d00ff; --accent-gold:#ffcc00; --accent-red:#ff3366;
+--text-primary:#fff; --text-secondary:rgba(255,255,255,0.6);
+--success:#00ff9d; --error:#ff3366;
+--radius-sm:12px; --radius-md:20px; --radius-lg:28px;
 }
-* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; overflow-x: hidden; line-height: 1.6; }
-.bg-mesh { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 15% 50%, rgba(255, 51, 102, 0.08) 0%, transparent 50%), radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 50%), radial-gradient(circle at 50% 80%, rgba(157, 0, 255, 0.06) 0%, transparent 50%); animation: meshMove 20s ease-in-out infinite alternate; }
-@keyframes meshMove { 0% { transform: scale(1) rotate(0deg); } 100% { transform: scale(1.1) rotate(2deg); } }
-.glass-panel { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: var(--radius-md); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-.glass-panel:hover { border-color: var(--glass-highlight); box-shadow: var(--shadow-glow); }
-.ai-badge { display: inline-block; font-size: 0.5em; font-weight: 800; letter-spacing: 2px; padding: 4px 10px; border-radius: 6px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)); color: #000; box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); vertical-align: middle; margin-left: 8px; }
-.page { display: none; position: relative; z-index: 1; min-height: 100vh; padding: 20px 16px 40px; max-width: 900px; margin: 0 auto; animation: fadeIn 0.4s ease; }
-.page.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
-.section-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-secondary); margin-bottom: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-.section-title::before { content: ''; width: 4px; height: 16px; background: linear-gradient(to bottom, var(--accent-red), var(--accent-magenta)); border-radius: 2px; }
-.btn-primary { width: 100%; padding: 16px; border: none; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--accent-red), var(--accent-magenta)); color: #fff; font-size: 0.95rem; font-weight: 700; font-family: 'Inter', sans-serif; cursor: pointer; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3); display: flex; align-items: center; justify-content: center; gap: 8px; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255, 51, 102, 0.5); }
-.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
-.btn-ghost { padding: 12px 24px; border: 1px solid var(--glass-border); border-radius: 50px; background: transparent; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; }
-.btn-ghost:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); background: rgba(0, 240, 255, 0.05); }
-.btn-ghost.danger { border-color: rgba(255, 51, 102, 0.3); color: var(--error); }
-.btn-ghost.danger:hover { border-color: var(--error); background: rgba(255, 51, 102, 0.05); }
-.btn-text { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 0.8rem; opacity: 0.5; transition: opacity 0.3s; }
-.btn-text:hover { opacity: 1; color: var(--accent-cyan); }
-
-/* ЭКРАНЫ */
-.login-screen, .maintenance-screen { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg-primary); transition: opacity 0.6s, transform 0.6s; }
-.maintenance-screen { z-index: 9999; flex-direction: column; text-align: center; opacity: 0; pointer-events: none; }
-.maintenance-screen.active { opacity: 1; pointer-events: all; }
-.login-screen.hidden { opacity: 0; transform: scale(1.05); pointer-events: none; }
-.login-container { width: 100%; max-width: 400px; text-align: center; }
-.login-logo { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, var(--accent-red), var(--accent-magenta)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
-.login-slogan { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 40px; letter-spacing: 1px; }
-.login-input { width: 100%; padding: 16px 20px; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); background: rgba(255,255,255,0.03); color: var(--text-primary); font-size: 1rem; outline: none; margin-bottom: 16px; text-align: center; }
-.login-input:focus { border-color: var(--accent-red); box-shadow: 0 0 20px rgba(255, 51, 102, 0.15); }
-
-/* ШАПКА */
-.main-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; margin-bottom: 24px; position: sticky; top: 10px; z-index: 50; }
-.header-brand { font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
-.header-brand a { color: inherit; text-decoration: none; }
-.live-indicator { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: rgba(255, 51, 102, 0.15); border: 1px solid var(--accent-red); border-radius: 20px; font-size: 0.65rem; font-weight: 800; letter-spacing: 2px; color: var(--accent-red); }
-.live-dot { width: 8px; height: 8px; background: var(--accent-red); border-radius: 50%; animation: livePulse 1.5s infinite; box-shadow: 0 0 10px var(--accent-red); }
-@keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
-.header-user { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-.user-greeting { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; background: linear-gradient(135deg, var(--accent-red), var(--accent-magenta), var(--accent-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: greetingShine 3s ease-in-out infinite; background-size: 200% 200%; }
-@keyframes greetingShine { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-.user-name { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--accent-cyan); }
-
-/* РАДИО ГЕРОЙ */
-.radio-hero { position: relative; padding: 40px 24px; text-align: center; margin-bottom: 32px; background: linear-gradient(135deg, rgba(255, 51, 102, 0.08), rgba(157, 0, 255, 0.08)); border: 1px solid rgba(255, 51, 102, 0.2); border-radius: var(--radius-lg); overflow: hidden; }
-.radio-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255, 51, 102, 0.1) 0%, transparent 70%); animation: rotateBg 30s linear infinite; }
-@keyframes rotateBg { 100% { transform: rotate(360deg); } }
-.radio-title { font-size: 2rem; font-weight: 900; margin-bottom: 8px; position: relative; z-index: 1; background: linear-gradient(135deg, #fff, var(--accent-red), var(--accent-magenta)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.radio-subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px; position: relative; z-index: 1; }
-.visualizer-wrap { position: relative; z-index: 1; height: 100px; margin: 20px 0; display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
-.viz-bar { width: 4px; background: linear-gradient(to top, var(--accent-red), var(--accent-magenta), var(--accent-cyan)); border-radius: 2px; height: 10%; transition: height 0.1s ease; box-shadow: 0 0 8px rgba(255, 51, 102, 0.5); }
-
-.now-playing { position: relative; z-index: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 20px; margin: 20px 0; display: flex; align-items: center; gap: 16px; }
-.now-playing-cover { width: 72px; height: 72px; border-radius: 12px; background: linear-gradient(135deg, #1a1a2e, #2a1a3a); display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; overflow: hidden; }
-.now-playing-cover img { width: 100%; height: 100%; object-fit: cover; }
-.now-playing-info { flex: 1; text-align: left; min-width: 0; }
-.now-playing-label { font-size: 0.7rem; color: var(--accent-red); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-.now-playing-title { font-size: 1.1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.now-playing-artist { font-size: 0.8rem; color: var(--text-secondary); }
-.play-btn-big { width: 56px; height: 56px; border-radius: 50%; border: none; background: linear-gradient(135deg, var(--accent-red), var(--accent-magenta)); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(255, 51, 102, 0.4); transition: all 0.3s; flex-shrink: 0; }
-.play-btn-big:hover { transform: scale(1.08); box-shadow: 0 8px 30px rgba(255, 51, 102, 0.6); }
-.play-btn-big svg { width: 22px; height: 22px; fill: #fff; }
-
-.radio-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px; position: relative; z-index: 1; }
-.stat-card { background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 14px 10px; text-align: center; }
-.stat-value { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--accent-red); margin-bottom: 2px; }
-.stat-label { font-size: 0.65rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
-
-.queue-section, .history-section { margin-bottom: 32px; }
-.queue-list, .history-list { display: flex; flex-direction: column; gap: 8px; }
-.queue-item, .history-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 12px; transition: all 0.3s; }
-.queue-item:hover { border-color: var(--accent-cyan); transform: translateX(4px); }
-.history-item { opacity: 0.7; }
-.queue-number { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 800; color: var(--accent-red); width: 28px; text-align: center; }
-.queue-cover, .history-cover { width: 44px; height: 44px; border-radius: 8px; background: linear-gradient(135deg, #1a1a2e, #2a1a3a); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; font-size: 1.2rem; }
-.queue-cover img, .history-cover img { width: 100%; height: 100%; object-fit: cover; }
-.queue-info, .history-info { flex: 1; min-width: 0; }
-.queue-title, .history-title { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.queue-artist, .history-artist { font-size: 0.75rem; color: var(--text-secondary); }
-.queue-time, .history-time { font-family: 'Orbitron', monospace; font-size: 0.75rem; color: var(--text-secondary); }
-.empty-state { text-align: center; padding: 30px 20px; color: var(--text-secondary); font-size: 0.85rem; border: 1px dashed var(--glass-border); border-radius: 12px; }
-
-.bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 32px; }
-.bento-item { padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 12px; }
-.bento-item:hover { transform: translateY(-3px); }
-.bento-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02)); border: 1px solid var(--glass-border); }
-.bento-text h3 { font-size: 0.95rem; font-weight: 600; font-family: 'Inter', sans-serif; }
-.bento-text p { font-size: 0.75rem; color: var(--text-secondary); }
-.bento-main-site { grid-column: span 2; background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(157, 0, 255, 0.08)); border-color: rgba(0, 240, 255, 0.25); }
-.bento-main-site:hover { border-color: rgba(0, 240, 255, 0.5); box-shadow: 0 8px 32px rgba(0, 240, 255, 0.15); transform: translateY(-4px); }
-.bento-main-site .bento-icon { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); border: none; color: #000; }
-.bento-main-site .bento-text h3 { color: var(--accent-cyan); }
-
-/* МОДАЛКИ И ФОРМЫ */
-.modal-overlay { position: fixed; inset: 0; background: rgba(5, 5, 8, 0.9); backdrop-filter: blur(12px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-.modal-overlay.active { opacity: 1; pointer-events: all; }
-.modal-content { width: 100%; max-width: 500px; background: var(--bg-secondary); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 28px 24px; transform: translateY(20px) scale(0.95); transition: transform 0.4s; max-height: 90vh; overflow-y: auto; position: relative; }
-.modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
-.modal-header { text-align: center; font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 3px; margin-bottom: 24px; color: var(--accent-cyan); }
-.form-group { margin-bottom: 16px; }
-.form-label { display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
-.form-input, .form-textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); background: rgba(255,255,255,0.03); color: var(--text-primary); font-family: 'Inter'; font-size: 0.95rem; outline: none; transition: all 0.3s; }
-.form-input:focus, .form-textarea:focus { border-color: var(--accent-red); }
-.form-textarea { min-height: 100px; resize: vertical; }
-.form-status { margin-top: 12px; text-align: center; font-size: 0.85rem; min-height: 20px; }
-.form-status.success { color: var(--success); }
-.form-status.error { color: var(--error); }
-
-/* ЧАТ */
-.discussions-container { display: flex; flex-direction: column; height: calc(100vh - 250px); min-height: 400px; }
-.discussions-list { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
-.discussion-item { display: flex; gap: 12px; animation: fadeIn 0.3s ease; }
-.discussion-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-red), var(--accent-purple)); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: #fff; flex-shrink: 0; }
-.discussion-bubble { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: 16px; border-top-left-radius: 4px; padding: 12px 16px; }
-.discussion-author { font-size: 0.85rem; font-weight: 600; color: var(--accent-cyan); margin-bottom: 4px; }
-.discussion-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
-.discussion-input-area { padding: 16px; border-top: 1px solid var(--glass-border); display: flex; gap: 10px; align-items: flex-end; }
-.discussion-input { flex: 1; padding: 12px 16px; border: 1px solid var(--glass-border); border-radius: 20px; background: rgba(255,255,255,0.03); color: var(--text-primary); font-family: 'Inter'; font-size: 0.9rem; outline: none; resize: none; min-height: 44px; max-height: 100px; }
-.discussion-send-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: linear-gradient(135deg, var(--accent-red), var(--accent-magenta)); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.discussion-send-btn svg { width: 18px; height: 18px; fill: #fff; }
-
-/* ПЛЕЕР И ФУТЕР */
-.sticky-player { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(150%); width: calc(100% - 32px); max-width: 600px; padding: 16px; z-index: 100; border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 12px; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-.sticky-player.visible { transform: translateX(-50%) translateY(0); }
-.player-top-row { display: flex; align-items: center; gap: 12px; }
-.player-cover { width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, #1a1a2e, #2a1a3a); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
-.player-cover img { width: 100%; height: 100%; object-fit: cover; }
-.player-details { flex: 1; min-width: 0; }
-.player-title { font-size: 0.95rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.player-artist { font-size: 0.75rem; color: var(--text-secondary); }
-.player-controls { display: flex; align-items: center; gap: 16px; }
-.ctrl-btn { background: none; border: none; color: var(--text-primary); cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
-.ctrl-btn:hover { transform: scale(1.1); color: var(--accent-red); }
-.ctrl-btn.play-btn { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-red), var(--accent-magenta)); color: #fff; box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3); }
-.ctrl-btn.play-btn svg { width: 18px; height: 18px; fill: #fff; }
-
-.site-footer { text-align: center; padding: 32px 24px; margin-top: 40px; background: linear-gradient(135deg, rgba(255, 51, 102, 0.03), rgba(157, 0, 255, 0.03)); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: var(--text-secondary); font-size: 0.8rem; line-height: 1.8; position: relative; overflow: hidden; }
-.site-footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent-red), var(--accent-magenta), var(--accent-cyan)); opacity: 0.6; }
-.site-footer strong { color: var(--accent-red); font-family: 'Orbitron', sans-serif; }
-.footer-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--glass-border), transparent); margin: 20px 0; }
-.footer-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
-.btn-logout { padding: 12px 28px; border: 1px solid rgba(255, 51, 102, 0.4); border-radius: 50px; background: linear-gradient(135deg, rgba(255, 51, 102, 0.1), rgba(255, 0, 170, 0.05)); color: var(--error); font-size: 0.85rem; font-weight: 700; font-family: 'Orbitron', sans-serif; letter-spacing: 2px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; }
-.btn-admin { padding: 12px 28px; border: 1px solid var(--glass-border); border-radius: 50px; background: rgba(255,255,255,0.03); color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.btn-main-site { padding: 12px 28px; border: 1px solid rgba(0, 240, 255, 0.4); border-radius: 50px; background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(157, 0, 255, 0.05)); color: var(--accent-cyan); font-size: 0.85rem; font-weight: 700; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; }
-
-/* АДМИНКА */
-.admin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
-.admin-tile { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 24px; cursor: pointer; transition: all 0.3s; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-.admin-tile:hover { transform: translateY(-4px); border-color: var(--accent-red); }
-.admin-tile-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; background: linear-gradient(135deg, rgba(255, 51, 102, 0.15), rgba(157, 0, 255, 0.15)); border: 1px solid rgba(255, 51, 102, 0.3); }
-.admin-tile-title { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 700; }
-.admin-tile-desc { font-size: 0.75rem; color: var(--text-secondary); }
-.admin-sub-view { display: none; }
-.admin-sub-view.active { display: block; }
-
-.copy-toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); padding: 12px 24px; background: var(--success); color: #000; border-radius: 50px; font-weight: 700; font-size: 0.85rem; box-shadow: 0 10px 30px rgba(0, 255, 157, 0.3); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 5000; }
-.copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-@media (max-width: 600px) {
-.radio-title { font-size: 1.6rem; }
-.radio-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.stat-value { font-size: 1rem; }
-.bento-grid { grid-template-columns: 1fr; }
-.bento-main-site { grid-column: span 1; }
-.admin-grid { grid-template-columns: 1fr; }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;overflow-x:hidden;line-height:1.6}
+.bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 15% 50%,rgba(255,51,102,.08) 0%,transparent 50%),radial-gradient(circle at 85% 30%,rgba(0,240,255,.08) 0%,transparent 50%),radial-gradient(circle at 50% 80%,rgba(157,0,255,.06) 0%,transparent 50%);animation:meshMove 20s ease-in-out infinite alternate}
+@keyframes meshMove{0%{transform:scale(1)}100%{transform:scale(1.1) rotate(2deg)}}
+.glass-panel{background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius-md);transition:all .3s}
+.glass-panel:hover{border-color:var(--glass-highlight)}
+.ai-badge{display:inline-block;font-size:.5em;font-weight:800;letter-spacing:2px;padding:4px 10px;border-radius:6px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-magenta));color:#000;margin-left:8px;vertical-align:middle}
+.page{display:none;position:relative;z-index:1;min-height:100vh;padding:20px 16px 40px;max-width:900px;margin:0 auto;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
+.section-title{font-size:.75rem;text-transform:uppercase;letter-spacing:3px;color:var(--text-secondary);margin-bottom:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.section-title::before{content:'';width:4px;height:16px;background:linear-gradient(to bottom,var(--accent-red),var(--accent-magenta));border-radius:2px}
+.btn-primary{width:100%;padding:16px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--accent-red),var(--accent-magenta));color:#fff;font-size:.95rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .3s;box-shadow:0 4px 20px rgba(255,51,102,.3);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,51,102,.5)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed}
+.btn-ghost{padding:12px 24px;border:1px solid var(--glass-border);border-radius:50px;background:transparent;color:var(--text-secondary);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{border-color:var(--accent-cyan);color:var(--accent-cyan)}
+.btn-ghost.danger{border-color:rgba(255,51,102,.3);color:var(--error)}
+.btn-ghost.danger:hover{border-color:var(--error);background:rgba(255,51,102,.05)}
+.btn-ghost.success{border-color:rgba(0,255,157,.3);color:var(--success)}
+.btn-ghost.success:hover{border-color:var(--success);background:rgba(0,255,157,.05)}
+.login-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg-primary);transition:opacity .6s,transform .6s}
+.login-screen.hidden{opacity:0;transform:scale(1.05);pointer-events:none}
+.login-container{width:100%;max-width:400px;text-align:center}
+.login-logo{font-family:'Orbitron';font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,var(--accent-red),var(--accent-magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.login-slogan{color:var(--text-secondary);font-size:.9rem;margin-bottom:40px;letter-spacing:1px}
+.login-input{width:100%;padding:16px 20px;border:1px solid var(--glass-border);border-radius:var(--radius-sm);background:rgba(255,255,255,.03);color:var(--text-primary);font-size:1rem;outline:none;margin-bottom:16px;text-align:center}
+.login-input:focus{border-color:var(--accent-red)}
+.main-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;margin-bottom:24px;position:sticky;top:10px;z-index:50}
+.header-brand{font-family:'Orbitron';font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.header-brand a{color:inherit;text-decoration:none}
+.live-indicator{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(255,51,102,.15);border:1px solid var(--accent-red);border-radius:20px;font-size:.65rem;font-weight:800;letter-spacing:2px;color:var(--accent-red)}
+.live-dot{width:8px;height:8px;background:var(--accent-red);border-radius:50%;animation:livePulse 1.5s infinite;box-shadow:0 0 10px var(--accent-red)}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.air-off-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);border-radius:20px;font-size:.65rem;font-weight:800;letter-spacing:2px;color:var(--text-secondary)}
+.header-user{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.user-greeting{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;background:linear-gradient(135deg,var(--accent-red),var(--accent-magenta),var(--accent-gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.user-name{font-family:'Orbitron';font-size:.9rem;font-weight:700;color:var(--accent-cyan)}
+.radio-hero{position:relative;padding:40px 24px;text-align:center;margin-bottom:32px;background:linear-gradient(135deg,rgba(255,51,102,.1),rgba(157,0,255,.1));border:1px solid rgba(255,51,102,.2);border-radius:var(--radius-lg);overflow:hidden;transition:all .5s}
+.radio-hero.air-off{background:linear-gradient(135deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border-color:var(--glass-border)}
+.radio-title{font-size:2rem;font-weight:900;margin-bottom:8px;background:linear-gradient(135deg,#fff,var(--accent-red),var(--accent-magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.radio-subtitle{color:var(--text-secondary);font-size:.95rem;margin-bottom:24px}
+.visualizer-wrap{height:90px;margin:20px 0;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.viz-bar{width:4px;background:linear-gradient(to top,var(--accent-red),var(--accent-magenta),var(--accent-cyan));border-radius:2px;height:8%;transition:height .15s ease;box-shadow:0 0 8px rgba(255,51,102,.5)}
+.now-playing{background:rgba(0,0,0,.3);border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:20px;margin:20px 0;display:flex;align-items:center;gap:16px}
+.now-playing-cover{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;overflow:hidden}
+.now-playing-cover img{width:100%;height:100%;object-fit:cover}
+.now-playing-info{flex:1;text-align:left;min-width:0}
+.now-playing-label{font-size:.7rem;color:var(--accent-red);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.now-playing-title{font-size:1.1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-playing-artist{font-size:.8rem;color:var(--text-secondary)}
+.play-btn-big{width:56px;height:56px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--accent-red),var(--accent-magenta));color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(255,51,102,.4);transition:all .3s;flex-shrink:0}
+.play-btn-big:hover{transform:scale(1.08)}
+.play-btn-big svg{width:22px;height:22px;fill:#fff}
+.play-btn-big.off{background:rgba(255,255,255,.08);box-shadow:none;cursor:not-allowed;color:var(--text-secondary)}
+.play-btn-big.off svg{fill:var(--text-secondary)}
+.radio-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-card{background:rgba(0,0,0,.3);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:14px 10px;text-align:center}
+.stat-value{font-family:'Orbitron';font-size:1.3rem;font-weight:800;color:var(--accent-red);margin-bottom:2px;transition:color .3s}
+.stat-label{font-size:.65rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px}
+.queue-section,.history-section{margin-bottom:32px}
+.queue-list,.history-list{display:flex;flex-direction:column;gap:8px}
+.queue-item,.history-item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(0,0,0,.2);border:1px solid var(--glass-border);border-radius:12px;transition:all .3s}
+.queue-item:hover{border-color:var(--accent-cyan);transform:translateX(4px)}
+.history-item{opacity:.7}
+.queue-number{font-family:'Orbitron';font-size:.9rem;font-weight:800;color:var(--accent-red);width:28px;text-align:center}
+.queue-cover,.history-cover{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;font-size:1.2rem}
+.queue-cover img,.history-cover img{width:100%;height:100%;object-fit:cover}
+.queue-info,.history-info{flex:1;min-width:0}
+.queue-title,.history-title{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue-artist,.history-artist{font-size:.75rem;color:var(--text-secondary)}
+.queue-time,.history-time{font-family:'Orbitron';font-size:.75rem;color:var(--text-secondary)}
+.empty-state{text-align:center;padding:30px 20px;color:var(--text-secondary);font-size:.85rem;border:1px dashed var(--glass-border);border-radius:12px}
+.bento-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:32px}
+.bento-item{padding:20px;cursor:pointer;display:flex;flex-direction:column;gap:12px}
+.bento-item:hover{transform:translateY(-3px)}
+.bento-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--glass-border)}
+.bento-text h3{font-size:.95rem;font-weight:600;font-family:'Inter'}
+.bento-text p{font-size:.75rem;color:var(--text-secondary)}
+.bento-main-site{grid-column:span 2;background:linear-gradient(135deg,rgba(0,240,255,.08),rgba(157,0,255,.08));border-color:rgba(0,240,255,.25)}
+.bento-main-site .bento-icon{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-purple));border:none;color:#000}
+.bento-main-site .bento-text h3{color:var(--accent-cyan)}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:.75rem;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.form-input,.form-textarea{width:100%;padding:14px 16px;border:1px solid var(--glass-border);border-radius:var(--radius-sm);background:rgba(255,255,255,.03);color:var(--text-primary);font-family:'Inter';font-size:.95rem;outline:none;transition:all .3s}
+.form-input:focus,.form-textarea:focus{border-color:var(--accent-red)}
+.form-textarea{min-height:100px;resize:vertical}
+.form-status{margin-top:12px;text-align:center;font-size:.85rem;min-height:20px}
+.form-status.success{color:var(--success)}
+.form-status.error{color:var(--error)}
+.discussions-container{display:flex;flex-direction:column;height:calc(100vh - 250px);min-height:400px}
+.discussions-list{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.discussion-item{display:flex;gap:12px}
+.discussion-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-red),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;flex-shrink:0}
+.discussion-bubble{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:16px;border-top-left-radius:4px;padding:12px 16px}
+.discussion-author{font-size:.85rem;font-weight:600;color:var(--accent-cyan);margin-bottom:4px}
+.discussion-text{font-size:.9rem;color:var(--text-secondary)}
+.discussion-input-area{padding:16px;border-top:1px solid var(--glass-border);display:flex;gap:10px;align-items:flex-end}
+.discussion-input{flex:1;padding:12px 16px;border:1px solid var(--glass-border);border-radius:20px;background:rgba(255,255,255,.03);color:var(--text-primary);font-family:'Inter';font-size:.9rem;outline:none;resize:none;min-height:44px;max-height:100px}
+.discussion-send-btn{width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--accent-red),var(--accent-magenta));color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.discussion-send-btn svg{width:18px;height:18px;fill:#fff}
+.sticky-player{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(150%);width:calc(100% - 32px);max-width:600px;padding:16px;z-index:100;border-radius:var(--radius-lg);transition:transform .4s cubic-bezier(.175,.885,.32,1.275)}
+.sticky-player.visible{transform:translateX(-50%) translateY(0)}
+.player-top-row{display:flex;align-items:center;gap:12px}
+.player-cover{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.player-cover img{width:100%;height:100%;object-fit:cover}
+.player-details{flex:1;min-width:0}
+.player-title{font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-artist{font-size:.75rem;color:var(--text-secondary)}
+.player-controls{display:flex;align-items:center;gap:16px}
+.ctrl-btn{background:none;border:none;color:var(--text-primary);cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center}
+.ctrl-btn:hover{color:var(--accent-red)}
+.ctrl-btn.play-btn{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent-red),var(--accent-magenta));color:#fff;box-shadow:0 4px 15px rgba(255,51,102,.3)}
+.ctrl-btn.play-btn svg{width:18px;height:18px;fill:#fff}
+.site-footer{text-align:center;padding:32px 24px;margin-top:40px;background:linear-gradient(135deg,rgba(255,51,102,.03),rgba(157,0,255,.03));border:1px solid var(--glass-border);border-radius:var(--radius-md);color:var(--text-secondary);font-size:.8rem;line-height:1.8}
+.site-footer strong{color:var(--accent-red);font-family:'Orbitron'}
+.footer-divider{height:1px;background:linear-gradient(90deg,transparent,var(--glass-border),transparent);margin:20px 0}
+.footer-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn-logout{padding:12px 28px;border:1px solid rgba(255,51,102,.4);border-radius:50px;background:rgba(255,51,102,.08);color:var(--error);font-size:.85rem;font-weight:700;font-family:'Orbitron';letter-spacing:2px;cursor:pointer}
+.btn-admin{padding:12px 28px;border:1px solid var(--glass-border);border-radius:50px;background:rgba(255,255,255,.03);color:var(--text-secondary);font-size:.85rem;font-weight:600;cursor:pointer}
+.btn-main-site{padding:12px 28px;border:1px solid rgba(0,240,255,.4);border-radius:50px;background:rgba(0,240,255,.08);color:var(--accent-cyan);font-size:.85rem;font-weight:700;font-family:'Orbitron';letter-spacing:1px;cursor:pointer}
+.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px}
+.admin-tile{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:24px;cursor:pointer;transition:all .3s;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.admin-tile:hover{transform:translateY(-4px);border-color:var(--accent-red)}
+.admin-tile-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:linear-gradient(135deg,rgba(255,51,102,.15),rgba(157,0,255,.15));border:1px solid rgba(255,51,102,.3)}
+.admin-tile-title{font-family:'Orbitron';font-size:.85rem;font-weight:700}
+.admin-tile-desc{font-size:.75rem;color:var(--text-secondary)}
+.admin-sub-view{display:none}
+.admin-sub-view.active{display:block}
+/* === ТУМБЛЕР ЭФИРА === */
+.toggle-switch{position:relative;width:64px;height:34px;background:rgba(255,255,255,.1);border-radius:17px;cursor:pointer;transition:background .3s;flex-shrink:0}
+.toggle-switch.active{background:var(--success)}
+.toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:28px;height:28px;background:#fff;border-radius:50%;transition:transform .3s}
+.toggle-switch.active::after{transform:translateX(30px)}
+.air-status-card{padding:24px;text-align:center;margin-bottom:20px}
+.air-status-card.on{border-color:rgba(0,255,157,.4);background:rgba(0,255,157,.05)}
+.air-status-card.off{border-color:rgba(255,51,102,.4);background:rgba(255,51,102,.05)}
+.air-status-title{font-family:'Orbitron';font-size:1.1rem;font-weight:800;letter-spacing:2px;margin-bottom:6px}
+.air-status-card.on .air-status-title{color:var(--success)}
+.air-status-card.off .air-status-title{color:var(--error)}
+.air-status-sub{font-size:.8rem;color:var(--text-secondary);margin-bottom:16px}
+.air-toggle-row{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px}
+.air-toggle-label{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.admin-btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.admin-btn-row .btn-ghost{flex:1;min-width:140px;justify-content:center}
+/* === TOAST === */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);padding:12px 24px;background:var(--bg-secondary);border:1px solid var(--glass-border);color:var(--text-primary);border-radius:50px;font-weight:600;font-size:.85rem;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .4s cubic-bezier(.175,.885,.32,1.275);z-index:6000;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:var(--success);color:var(--success)}
+.toast.err{border-color:var(--error);color:var(--error)}
+@media (max-width:600px){
+.radio-title{font-size:1.6rem}
+.bento-grid{grid-template-columns:1fr}
+.bento-main-site{grid-column:span 1}
+.admin-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <div class="bg-mesh"></div>
-
-<!-- ТЕХНИЧЕСКИЕ РАБОТЫ -->
-<div class="maintenance-screen" id="siteMaintenanceScreen">
-<div style="font-size:4rem;margin-bottom:20px;animation:float 3s ease-in-out infinite;">🔧</div>
-<div style="font-family:'Orbitron';font-size:1.8rem;font-weight:900;color:var(--accent-gold);margin-bottom:16px;">ТЕХНИЧЕСКИЕ РАБОТЫ</div>
-<div style="color:var(--text-secondary);max-width:400px;margin-bottom:30px;">Радио временно недоступно.<br>Мы настраиваем новое оборудование.<br><br><strong style="color:var(--accent-gold)">Скоро всё заработает!</strong></div>
-<button class="btn-text" onclick="showMaintenanceAdminModal()" style="font-size:1.5rem;opacity:0.3;">⚙️</button>
-</div>
-<div class="modal-overlay" id="maintenanceAdminModal">
-<div class="modal-content">
-<div class="modal-header">🔐 ВХОД ДЛЯ АДМИНА</div>
-<div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="maintenanceAdminEmail"></div>
-<div class="form-group"><label class="form-label">Пароль</label><input type="password" class="form-input" id="maintenanceAdminPassword"></div>
-<div style="display:flex;gap:12px;margin-top:24px;">
-<button class="btn-primary" onclick="maintenanceAdminLogin()" style="flex:1">ВОЙТИ</button>
-<button class="btn-ghost danger" onclick="closeMaintenanceAdminModal()" style="flex:1">ОТМЕНА</button>
-</div>
-<div class="form-status" id="maintenanceAdminStatus"></div>
-</div>
-</div>
-
-<!-- ЛИЦЕНЗИОННОЕ СОГЛАШЕНИЕ -->
-<div class="modal-overlay" id="licenseModal">
-<div class="modal-content">
-<button class="btn-text" onclick="closeLicenseModal()" style="position:absolute;top:16px;right:16px;font-size:1.2rem;">✕</button>
-<div class="modal-header">📜 СОГЛАШЕНИЕ РАДИО</div>
-<div style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;margin-bottom:20px;max-height:50vh;overflow-y:auto;padding-right:8px;">
-<p>Весь контент радио предоставляется «как есть». Прослушивание означает согласие с тем, что проект носит развлекательный характер. Коммерческое использование записей эфира запрещено.</p>
-</div>
-<div class="glass-panel" style="padding:14px;border-radius:12px;margin-bottom:16px;cursor:pointer;display:flex;align-items:center;gap:12px;" id="licenseCheckboxWrapper" onclick="toggleLicenseCheckbox()">
-<div style="width:20px;height:20px;border-radius:6px;border:2px solid var(--glass-border);display:flex;align-items:center;justify-content:center;transition:all 0.3s;" id="licenseCheckbox">
-<svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#000;opacity:0;" id="licenseCheckIcon"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-</div>
-<div style="font-size:0.85rem;color:var(--text-secondary);">Я <strong style="color:var(--text-primary);">ознакомился(ась)</strong> и принимаю условия</div>
-</div>
-<button class="btn-primary" id="licenseAgreeBtn" disabled onclick="acceptLicense()">ПРИНЯТЬ И ПРОДОЛЖИТЬ</button>
-</div>
-</div>
 
 <!-- ЛОГИН -->
 <div class="login-screen" id="loginScreen">
@@ -251,20 +195,18 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 </div>
 </div>
 
-<!-- ГЛАВНАЯ РАДИО -->
+<!-- ГЛАВНАЯ -->
 <div class="page active" id="homePage">
 <header class="main-header glass-panel">
-<div class="header-brand"><a href="index.html" title="На основной сайт">←</a> EVGENII<span class="ai-badge">AI</span> <span class="live-indicator"><span class="live-dot"></span>LIVE</span></div>
+<div class="header-brand"><a href="index.html" title="На основной сайт">←</a> EVGENII<span class="ai-badge">AI</span> <span id="headerLiveBadge"></span></div>
 <div class="header-user">
-<span class="user-greeting" id="headerGreeting">ДОБРЫЙ ДЕНЬ</span>
+<span class="user-greeting" id="headerGreeting">ДОБРЫЙ ВЕЧЕР</span>
 <span class="user-name" id="headerName">ГОСТЬ</span>
 </div>
 </header>
 
-<div class="radio-hero glass-panel">
-<div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:20px;position:relative;z-index:1;">
-<span class="live-indicator"><span class="live-dot"></span>В ЭФИРЕ</span>
-</div>
+<div class="radio-hero glass-panel" id="radioHero">
+<div id="airBadgeWrap" style="margin-bottom:16px;"></div>
 <h1 class="radio-title">EVGENII AI RADIO</h1>
 <p class="radio-subtitle">Музыка, где заканчиваюсь я — и начинается ИИ</p>
 
@@ -273,18 +215,18 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <div class="now-playing">
 <div class="now-playing-cover" id="npCover">📻</div>
 <div class="now-playing-info">
-<div class="now-playing-label"><span class="live-dot" style="width:6px;height:6px;"></span> Сейчас играет</div>
-<div class="now-playing-title" id="npTitle">Нажмите Play</div>
+<div class="now-playing-label"><span class="live-dot" id="npDot"></span> <span id="npLabel">Сейчас играет</span></div>
+<div class="now-playing-title" id="npTitle">—</div>
 <div class="now-playing-artist" id="npArtist">EVGENII AI RADIO</div>
 </div>
-<button class="play-btn-big" onclick="toggleRadio()">
+<button class="play-btn-big" id="playBtn" onclick="toggleRadio()">
 <svg viewBox="0 0 24 24" id="mainPlayIcon"><polygon points="5,3 19,12 5,21"/></svg>
 </button>
 </div>
 
 <div class="radio-stats">
 <div class="stat-card"><div class="stat-value" id="listenersCount">0</div><div class="stat-label">Слушателей</div></div>
-<div class="stat-card"><div class="stat-value" id="tracksPlayed">0</div><div class="stat-label">Треков в эфире</div></div>
+<div class="stat-card"><div class="stat-value" id="playlistCount">0</div><div class="stat-label">Треков в эфире</div></div>
 <div class="stat-card"><div class="stat-value" id="uptime">00:00</div><div class="stat-label">В эфире</div></div>
 </div>
 </div>
@@ -299,12 +241,12 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <div class="history-list" id="historyList"><div class="empty-state">Эфир только начался</div></div>
 </section>
 
-<section class="section">
+<section>
 <h2 class="section-title">⚡ БЫСТРЫЙ ДОСТУП</h2>
 <div class="bento-grid">
 <div class="bento-item glass-panel bento-main-site" onclick="window.location.href='index.html'">
 <div class="bento-icon">🌐</div>
-<div class="bento-text"><h3>НА ОСНОВНОЙ САЙТ</h3><p>Вернуться к полной дискографии и дневнику</p></div>
+<div class="bento-text"><h3>НА ОСНОВНОЙ САЙТ</h3><p>Дискография, дневник, релизы</p></div>
 </div>
 <div class="bento-item glass-panel" onclick="navigateTo('discussionsPage');loadDiscussions()">
 <div class="bento-icon">💬</div>
@@ -326,8 +268,8 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 </section>
 
 <footer class="site-footer">
-<div style="margin-bottom: 8px;">© 2026 <strong>EVGENII AI RADIO</strong>. Все права защищены.</div>
-<div style="margin-bottom: 12px;">Автор проекта: <strong>EVGENII AI</strong></div>
+<div style="margin-bottom:8px;">© 2026 <strong>EVGENII AI RADIO</strong>. Все права защищены.</div>
+<div style="margin-bottom:12px;">Автор проекта: <strong>EVGENII AI</strong></div>
 <div class="footer-divider"></div>
 <div class="footer-buttons">
 <button class="btn-main-site" onclick="window.location.href='index.html'">← НА САЙТ</button>
@@ -344,8 +286,8 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <div class="header-brand">О ПРОЕКТЕ</div>
 </header>
 <div class="glass-panel" style="padding:24px;line-height:1.8;color:var(--text-secondary);">
-<p style="margin-bottom:16px;"><strong style="color:var(--accent-red);font-family:'Orbitron';">EVGENII AI RADIO</strong> — это экспериментальное интернет-радио на стыке человеческих эмоций и искусственного интеллекта.</p>
-<blockquote style="border-left:3px solid var(--accent-red);padding-left:16px;margin:20px 0;font-style:italic;color:var(--text-primary);font-size:1.05rem;">«Мы вещаем 24/7. Музыка, рождённая в соавторстве с ИИ.»</blockquote>
+<p style="margin-bottom:16px;"><strong style="color:var(--accent-red);font-family:'Orbitron';">EVGENII AI RADIO</strong> — экспериментальное интернет-радио на стыке человеческих эмоций и искусственного интеллекта.</p>
+<blockquote style="border-left:3px solid var(--accent-red);padding-left:16px;margin:20px 0;font-style:italic;color:var(--text-primary);">«Мы вещаем 24/7. Музыка, рождённая в соавторстве с ИИ.»</blockquote>
 </div>
 </div>
 
@@ -360,7 +302,7 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <div class="form-group"><label class="form-label">Ваше имя *</label><input type="text" class="form-input" name="name" required maxlength="50"></div>
 <div class="form-group"><label class="form-label">Контакт</label><input type="text" class="form-input" name="contact" maxlength="150"></div>
 <div class="form-group"><label class="form-label">Сообщение *</label><textarea class="form-textarea" name="message" required maxlength="1000"></textarea></div>
-<button type="submit" class="btn-primary" id="submitBtn">📨 ОТПРАВИТЬ</button>
+<button type="submit" class="btn-primary">📨 ОТПРАВИТЬ</button>
 <div class="form-status" id="formStatus"></div>
 </form>
 </div>
@@ -377,8 +319,8 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <p>Твоя поддержка помогает радио работать 24/7</p>
 </div>
 <div class="glass-panel" style="padding:24px;text-align:center;">
-<div style="font-size:0.7rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">Номер карты</div>
-<div style="font-family:'Orbitron';font-size:1.3rem;font-weight:700;letter-spacing:3px;margin-bottom:16px;user-select:all;" id="cardNumber">2204 3110 0721 9604</div>
+<div style="font-size:.7rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">Номер карты</div>
+<div style="font-family:'Orbitron';font-size:1.3rem;font-weight:700;letter-spacing:3px;margin-bottom:16px;user-select:all;">2204 3110 0721 9604</div>
 <button class="btn-primary" onclick="copyCardNumber()" style="max-width:200px;margin:0 auto;">📋 Копировать</button>
 </div>
 </div>
@@ -391,8 +333,8 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 </header>
 <div class="discussions-container glass-panel">
 <div style="padding:16px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;">
-<span style="font-family:'Orbitron';font-size:0.8rem;font-weight:700;letter-spacing:2px;color:var(--accent-red);">ОБЩИЙ ЧАТ</span>
-<span id="discussionsCount" style="font-size:0.7rem;padding:2px 8px;background:rgba(255,51,102,0.1);color:var(--accent-red);border-radius:10px;">0</span>
+<span style="font-family:'Orbitron';font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--accent-red);">ОБЩИЙ ЧАТ</span>
+<span id="discussionsCount" style="font-size:.7rem;padding:2px 8px;background:rgba(255,51,102,.1);color:var(--accent-red);border-radius:10px;">0</span>
 </div>
 <div class="discussions-list" id="discussionsList"><div style="text-align:center;color:var(--text-secondary);padding:40px 20px;">Загрузка...</div></div>
 <div class="discussion-input-area">
@@ -415,52 +357,105 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <button class="btn-primary" onclick="adminLogin()">ВОЙТИ</button>
 <div class="form-status" id="adminLoginStatus"></div>
 </div>
+
 <div id="adminDashboard" class="admin-sub-view">
 <div class="section-title">УПРАВЛЕНИЕ РАДИО</div>
 <div class="admin-grid">
-<div class="admin-tile" onclick="showAdminSubView('adminStreamView')"><div class="admin-tile-icon">📡</div><div class="admin-tile-title">РАДИО-ПОТОК</div><div class="admin-tile-desc">URL стрима и настройки</div></div>
-<div class="admin-tile" onclick="showAdminSubView('adminQueueView')"><div class="admin-tile-icon">🎵</div><div class="admin-tile-title">ОЧЕРЕДЬ ЭФИРА</div><div class="admin-tile-desc">Управление плейлистом</div></div>
-<div class="admin-tile" onclick="showAdminSubView('adminTracksView')"><div class="admin-tile-icon">🎧</div><div class="admin-tile-title">БАЗА ТРЕКОВ</div><div class="admin-tile-desc">Библиотека музыки</div></div>
-<div class="admin-tile" onclick="showAdminSubView('adminChatView')"><div class="admin-tile-icon">💬</div><div class="admin-tile-title">ЧАТ</div><div class="admin-tile-desc">Модерация</div></div>
+<div class="admin-tile" onclick="showAdminSubView('adminAirView')">
+<div class="admin-tile-icon">📡</div>
+<div class="admin-tile-title">ЭФИР И ПОТОК</div>
+<div class="admin-tile-desc">Запуск/остановка эфира, настройки</div>
+</div>
+<div class="admin-tile" onclick="showAdminSubView('adminQueueView')">
+<div class="admin-tile-icon">🎵</div>
+<div class="admin-tile-title">ОЧЕРЕДЬ ЭФИРА</div>
+<div class="admin-tile-desc">Плейлист, удаление треков</div>
+</div>
+<div class="admin-tile" onclick="showAdminSubView('adminTracksView')">
+<div class="admin-tile-icon">🎧</div>
+<div class="admin-tile-title">БАЗА ТРЕКОВ</div>
+<div class="admin-tile-desc">Библиотека музыки</div>
+</div>
+<div class="admin-tile" onclick="showAdminSubView('adminChatView')">
+<div class="admin-tile-icon">💬</div>
+<div class="admin-tile-title">ЧАТ</div>
+<div class="admin-tile-desc">Модерация сообщений</div>
 </div>
 </div>
-<div id="adminStreamView" class="admin-sub-view">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;"><button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button><h3 style="color:var(--accent-red);font-size:0.9rem;">📡 НАСТРОЙКИ ПОТОКА</h3></div>
+</div>
+
+<!-- АДМИН: ЭФИР -->
+<div id="adminAirView" class="admin-sub-view">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+<button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button>
+<h3 style="color:var(--accent-red);font-size:.9rem;">📡 УПРАВЛЕНИЕ ЭФИРОМ</h3>
+</div>
+<div class="glass-panel air-status-card" id="airStatusCard">
+<div class="air-status-title" id="airStatusTitle">—</div>
+<div class="air-status-sub" id="airStatusSub">Загрузка...</div>
+<div class="air-toggle-row">
+<span class="air-toggle-label" style="color:var(--error)">ОТКЛЮЧЕН</span>
+<div class="toggle-switch" id="airToggle" onclick="toggleAir()"></div>
+<span class="air-toggle-label" style="color:var(--success)">ЗАПУЩЕН</span>
+</div>
+<div class="admin-btn-row">
+<button class="btn-ghost success" onclick="restartAir()">🔄 Перезапустить эфир</button>
+<button class="btn-ghost" onclick="testWrite()">🧪 Проверить запись в базу</button>
+</div>
+</div>
 <div class="glass-panel" style="padding:24px;">
-<div class="form-group"><label class="form-label">URL радио-потока</label><input type="text" class="form-input" id="streamUrl" placeholder="https://.../stream"></div>
+<div class="form-group"><label class="form-label">URL радио-потока (необязательно, Icecast/Shoutcast)</label><input type="text" class="form-input" id="streamUrl" placeholder="https://.../stream"></div>
 <div class="form-group"><label class="form-label">Название станции</label><input type="text" class="form-input" id="stationName" placeholder="EVGENII AI RADIO"></div>
-<div class="form-group"><label class="form-label">Количество слушателей (имитация)</label><input type="number" class="form-input" id="fakeListeners" placeholder="150"></div>
-<button class="btn-primary" onclick="saveStreamSettings()">💾 СОХРАНИТЬ</button>
+<div class="form-group"><label class="form-label">Базовое число слушателей</label><input type="number" class="form-input" id="fakeListeners" placeholder="150"></div>
+<button class="btn-primary" onclick="saveStreamSettings()">💾 СОХРАНИТЬ НАСТРОЙКИ</button>
 <div class="form-status" id="streamStatus"></div>
 </div>
 </div>
+
+<!-- АДМИН: ОЧЕРЕДЬ -->
 <div id="adminQueueView" class="admin-sub-view">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;"><button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button><h3 style="color:var(--accent-red);font-size:0.9rem;">🎵 ОЧЕРЕДЬ ЭФИРА</h3></div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+<button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button>
+<h3 style="color:var(--accent-red);font-size:.9rem;">🎵 ОЧЕРЕДЬ ЭФИРА</h3>
+</div>
 <div class="glass-panel" style="padding:24px;">
-<p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px;">Добавьте треки из базы в очередь эфира. Эфир будет крутиться по кругу.</p>
+<p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:16px;">Эфир крутится по кругу. Треки ниже — это плейлист эфира.</p>
 <div id="adminQueueList" style="display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;"></div>
+<div class="admin-btn-row" style="margin-top:16px;">
+<button class="btn-ghost danger" onclick="clearQueue()">🗑 Очистить всю очередь</button>
+</div>
 <div class="form-status" id="adminQueueStatus"></div>
 </div>
 </div>
+
+<!-- АДМИН: ТРЕКИ -->
 <div id="adminTracksView" class="admin-sub-view">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;"><button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button><h3 style="color:var(--accent-red);font-size:0.9rem;">🎧 БАЗА ТРЕКОВ</h3></div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+<button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button>
+<h3 style="color:var(--accent-red);font-size:.9rem;">🎧 БАЗА ТРЕКОВ</h3>
+</div>
 <div class="glass-panel" style="padding:24px;margin-bottom:16px;">
-<h4 style="color:var(--text-primary);margin-bottom:16px;font-size:0.9rem;">➕ Добавить трек</h4>
+<h4 style="color:var(--text-primary);margin-bottom:16px;font-size:.9rem;">➕ Добавить трек</h4>
 <div class="form-group"><label class="form-label">Название *</label><input type="text" class="form-input" id="adminTrackTitle"></div>
 <div class="form-group"><label class="form-label">Исполнитель</label><input type="text" class="form-input" id="adminTrackSubtitle" placeholder="EVGENII AI"></div>
 <div class="form-group"><label class="form-label">URL файла (MP3) *</label><input type="text" class="form-input" id="adminTrackFile"></div>
 <div class="form-group"><label class="form-label">URL обложки</label><input type="text" class="form-input" id="adminTrackCover"></div>
-<div class="form-group"><label class="form-label">Длительность</label><input type="text" class="form-input" id="adminTrackDuration" placeholder="3:45"></div>
+<div class="form-group"><label class="form-label">Длительность (мм:сс) *</label><input type="text" class="form-input" id="adminTrackDuration" placeholder="3:45"></div>
 <button class="btn-primary" onclick="addTrack()">ОПУБЛИКОВАТЬ</button>
 <div class="form-status" id="adminTrackStatus"></div>
 </div>
 <div class="glass-panel" style="padding:24px;">
-<h4 style="margin-bottom:16px;font-size:0.9rem;">📋 Все треки</h4>
+<h4 style="margin-bottom:16px;font-size:.9rem;">📋 Все треки</h4>
 <div id="adminTracksList" style="display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;"></div>
 </div>
 </div>
+
+<!-- АДМИН: ЧАТ -->
 <div id="adminChatView" class="admin-sub-view">
-<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;"><button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button><h3 style="color:var(--accent-red);font-size:0.9rem;">💬 МОДЕРАЦИЯ ЧАТА</h3></div>
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+<button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button>
+<h3 style="color:var(--accent-red);font-size:.9rem;">💬 МОДЕРАЦИЯ ЧАТА</h3>
+</div>
 <div class="glass-panel" style="padding:24px;">
 <div id="adminChatList" style="max-height:500px;overflow-y:auto;"><div style="text-align:center;color:var(--text-secondary);padding:20px;">Загрузка...</div></div>
 </div>
@@ -473,7 +468,7 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <div class="player-cover" id="playerCover">📻</div>
 <div class="player-details">
 <div class="player-title" id="playerTitle">EVGENII AI RADIO</div>
-<div class="player-artist" id="playerArtist">LIVE STREAM</div>
+<div class="player-artist" id="playerArtist">LIVE</div>
 </div>
 <div class="player-controls">
 <button class="ctrl-btn" onclick="skipRadioPrev()" title="Предыдущий"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
@@ -483,340 +478,467 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 </div>
 </div>
 
-<div class="copy-toast" id="copyToast"><span>✓ </span><span id="copyToastText">Скопировано!</span></div>
+<div class="toast" id="toast"></div>
 <audio id="audioPlayer" preload="none"></audio>
 
 <script>
-var firebaseConfig = { apiKey: "AIzaSyCw8S1fghfKUMUtNsDFDbz-oFeSkRD_NOk", authDomain: "evgenii-music-b5adf.firebaseapp.com", projectId: "evgenii-music-b5adf", storageBucket: "evgenii-music-b5adf.firebasestorage.app", messagingSenderId: "518513745915", appId: "1:518513745915:web:2d0e8dc9e1e6f37bccb55e" };
-var db = null;
-try { firebase.initializeApp(firebaseConfig); db = firebase.firestore(); } catch (e) { console.error(e); }
+var firebaseConfig = { apiKey:"AIzaSyCw8S1fghfKUMUtNsDFDbz-oFeSkRD_NOk", authDomain:"evgenii-music-b5adf.firebaseapp.com", projectId:"evgenii-music-b5adf", storageBucket:"evgenii-music-b5adf.firebasestorage.app", messagingSenderId:"518513745915", appId:"1:518513745915:web:2d0e8dc9e1e6f37bccb55e" };
+var db=null;
+try{ firebase.initializeApp(firebaseConfig); db=firebase.firestore(); }catch(e){ console.error(e); }
+var TELEGRAM_BOT_TOKEN='8620797853:AAGE9OaW5GIun46NFaGxxGMIUL8LRxPvTrY';
+var TELEGRAM_CHAT_ID='5129595944';
+var isAdminLoggedIn=false;
+var tracksData=[], queueData=[], historyData=[];
+var radioSettings={ streamUrl:'', stationName:'EVGENII AI RADIO', fakeListeners:0, airOn:false, airStartedAt:0 };
+var isRadioPlaying=false, currentAirIndex=-1;
+var audio=document.getElementById('audioPlayer');
+var visualizerInterval=null;
 
-var TELEGRAM_BOT_TOKEN = '8620797853:AAGE9OaW5GIun46NFaGxxGMIUL8LRxPvTrY';
-var TELEGRAM_CHAT_ID = '5129595944';
-var isAdminLoggedIn = false;
-var licenseForceMode = false, licenseCheckboxChecked = false;
-var tracksData = [], queueData = [], historyData = [];
-var radioSettings = { streamUrl: '', stationName: 'EVGENII AI RADIO', fakeListeners: 150 };
-var isRadioPlaying = false;
-var audio = document.getElementById('audioPlayer');
-var visualizerInterval = null;
-var startTime = Date.now();
-var siteMaintenance = false, maintenanceUnsubscribe = null;
-
-// === РАДИО ДВИЖОК (LOOP) ===
-var radioIndex = 0;
-var radioStarted = false;
-
-function getActiveList() {
-  return queueData.length > 0 ? queueData : tracksData;
+// ============ TOAST ============
+var toastTimer=null;
+function toast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show'+(type==='ok'?' ok':type==='err'?' err':'');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.className='toast'; },3000);
 }
 
-function toggleRadio() {
-  if (isRadioPlaying) stopRadio();
-  else startRadio();
+// ============ ВИЗУАЛИЗАТОР ============
+function initVisualizer(){
+  var w=document.getElementById('visualizer'); w.innerHTML='';
+  for(var i=0;i<40;i++){ var b=document.createElement('div'); b.className='viz-bar'; w.appendChild(b); }
+}
+function animateVisualizer(active){
+  var bars=document.querySelectorAll('.viz-bar');
+  if(visualizerInterval)clearInterval(visualizerInterval);
+  if(!active){ bars.forEach(function(b){ b.style.height='8%'; }); return; }
+  visualizerInterval=setInterval(function(){ bars.forEach(function(b){ b.style.height=(Math.random()*80+10)+'%'; }); },120);
 }
 
-function startRadio() {
-  var url = radioSettings.streamUrl;
-  if (!url) {
-    var list = getActiveList();
-    if (list.length === 0) { alert('⚠️ Нет треков! Добавьте треки в базу или в очередь.'); return; }
-    playRadioIndex(radioIndex);
+// ============ ЧАСЫ ЭФИРА ============
+function parseDuration(s){
+  if(!s) return 180;
+  var p=String(s).split(':');
+  if(p.length===2){ var m=parseInt(p[0]),sec=parseInt(p[1]); if(!isNaN(m)&&!isNaN(sec)) return m*60+sec; }
+  return 180;
+}
+function getBroadcastPlaylist(){
+  var src=queueData.length>0?queueData:tracksData;
+  return src.filter(function(t){ return t.file; });
+}
+function getBroadcastState(){
+  if(!radioSettings.airOn || !radioSettings.airStartedAt) return null;
+  var pl=getBroadcastPlaylist();
+  if(pl.length===0) return null;
+  var durs=pl.map(function(t){ return parseDuration(t.duration); });
+  var total=durs.reduce(function(a,b){ return a+b; },0);
+  if(total<=0) return null;
+  var elapsed=(Date.now()-radioSettings.airStartedAt)/1000;
+  var pos=elapsed%total, idx=0;
+  while(idx<pl.length && pos>=durs[idx]){ pos-=durs[idx]; idx++; }
+  if(idx>=pl.length) idx=0;
+  return { index:idx, offset:pos, track:pl[idx], playlist:pl, durations:durs, total:total };
+}
+function fmtHMS(s){
+  var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  return (h>0? String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+}
+
+// ============ ТИК (каждую секунду) ============
+function airTick(){
+  // 1. Таймер эфира (из Firestore, не сбрасывается)
+  if(radioSettings.airOn && radioSettings.airStartedAt){
+    var s=Math.floor((Date.now()-radioSettings.airStartedAt)/1000);
+    document.getElementById('uptime').textContent=fmtHMS(s);
+  } else {
+    document.getElementById('uptime').textContent='00:00';
+  }
+  // 2. Сейчас играет — по часам (как настоящее радио)
+  var st=getBroadcastState();
+  if(st){
+    var remain=Math.ceil(st.durations[st.index]-st.offset);
+    document.getElementById('npTitle').textContent=st.track.title;
+    document.getElementById('npArtist').textContent=(st.track.subtitle||'EVGENII AI')+' · осталось '+fmtHMS(Math.max(0,remain));
+    var cov=document.getElementById('npCover'), pcov=document.getElementById('playerCover');
+    cov.innerHTML=st.track.cover?'<img src="'+st.track.cover+'">':'🎵';
+    pcov.innerHTML=st.track.cover?'<img src="'+st.track.cover+'">':'🎵';
+    document.getElementById('playerTitle').textContent=st.track.title;
+    document.getElementById('playerArtist').textContent=(st.track.subtitle||'EVGENII AI');
+    currentAirIndex=st.index;
+  }
+  // 3. Статус UI
+  renderAirUI(st);
+}
+function renderAirUI(st){
+  var hero=document.getElementById('radioHero');
+  var badge=document.getElementById('airBadgeWrap');
+  var hbadge=document.getElementById('headerLiveBadge');
+  var playBtn=document.getElementById('playBtn');
+  var label=document.getElementById('npLabel');
+  var dot=document.getElementById('npDot');
+  document.getElementById('playlistCount').textContent=getBroadcastPlaylist().length;
+  if(radioSettings.airOn && st){
+    hero.classList.remove('air-off');
+    badge.innerHTML='<span class="live-indicator"><span class="live-dot"></span>В ЭФИРЕ · LIVE</span>';
+    hbadge.innerHTML='<span class="live-indicator"><span class="live-dot"></span>LIVE</span>';
+    playBtn.classList.remove('off');
+    label.textContent='Сейчас играет';
+    dot.style.display='inline-block';
+  } else {
+    hero.classList.add('air-off');
+    badge.innerHTML='<span class="air-off-badge">⏸ ЭФИР ОТКЛЮЧЁН</span>';
+    hbadge.innerHTML='<span class="air-off-badge">OFF AIR</span>';
+    playBtn.classList.add('off');
+    document.getElementById('npTitle').textContent='Эфир не активен';
+    document.getElementById('npArtist').textContent='Админ ещё не запустил эфир';
+    label.textContent='Статус';
+    dot.style.display='none';
+  }
+}
+
+// ============ СЛУШАТЕЛИ (живая имитация) ============
+var listenersBase=-1, listenersCurrent=0;
+function tickListeners(){
+  var base=radioSettings.fakeListeners||0;
+  if(base!==listenersBase){ listenersBase=base; listenersCurrent=base; }
+  if(listenersBase>0){
+    var d=Math.floor(Math.random()*7)-3;
+    listenersCurrent=Math.max(Math.floor(listenersBase*0.5),Math.min(Math.floor(listenersBase*1.6),listenersCurrent+d));
+  } else listenersCurrent=0;
+  document.getElementById('listenersCount').textContent=listenersCurrent;
+}
+
+// ============ ПЛЕЕР (вход в эфир с текущей точки) ============
+function toggleRadio(){
+  if(!radioSettings.airOn){ toast('⛔ Эфир сейчас отключён','err'); return; }
+  if(isRadioPlaying){ audio.pause(); return; }
+  joinAir();
+}
+function joinAir(){
+  if(radioSettings.streamUrl){
+    audio.src=radioSettings.streamUrl;
+    audio.play().then(function(){
+      isRadioPlaying=true; updatePlayButtons(true); animateVisualizer(true);
+      document.getElementById('stickyPlayer').classList.add('visible');
+      toast('📡 Подключено к прямому потоку','ok');
+    }).catch(function(e){ toast('⚠️ Стрим недоступен: '+e.message,'err'); });
     return;
   }
-  audio.src = url;
-  audio.play().then(function() {
-    radioStarted = true; isRadioPlaying = true;
+  var st=getBroadcastState();
+  if(!st){ toast('⚠️ Нет треков! Добавь в очередь или базу','err'); return; }
+  playFromState(st);
+}
+function playFromState(st){
+  audio.src=st.track.file;
+  audio.currentTime=st.offset;
+  audio.play().then(function(){
+    isRadioPlaying=true; currentAirIndex=st.index;
     updatePlayButtons(true); animateVisualizer(true);
     document.getElementById('stickyPlayer').classList.add('visible');
-    updateNowPlaying({ title: radioSettings.stationName, artist: 'LIVE STREAM' });
-  }).catch(function() {
-    alert('⚠️ Стрим недоступен — играем из базы треков по кругу');
-    playRadioIndex(0);
-  });
+    addToHistory(st.track);
+    toast('🎧 Ты в эфире — играем с текущего момента','ok');
+  }).catch(function(e){ toast('⚠️ '+e.message,'err'); });
 }
-
-function playRadioIndex(i) {
-  var list = getActiveList();
-  if (list.length === 0) { stopRadio(); return; }
-  radioIndex = ((i % list.length) + list.length) % list.length;
-  var track = list[radioIndex];
-  if (!track.file) { playRadioIndex(radioIndex + 1); return; }
-  audio.src = track.file;
-  audio.play().then(function() {
-    radioStarted = true; isRadioPlaying = true;
-    updatePlayButtons(true); animateVisualizer(true);
-    document.getElementById('stickyPlayer').classList.add('visible');
-    updateNowPlaying(track);
-    addToHistory(track);
-  }).catch(function(e) {
-    console.error('Ошибка воспроизведения:', e);
-    alert('⚠️ Не удалось включить: ' + (track.title || ''));
-  });
+function skipRadioNext(){
+  var pl=getBroadcastPlaylist(); if(pl.length===0) return;
+  var idx=(currentAirIndex+1)%pl.length;
+  var durs=pl.map(function(t){ return parseDuration(t.duration); });
+  playFromState({index:idx,offset:0,track:pl[idx],playlist:pl,durations:durs});
 }
-
-function skipRadioNext() { playRadioIndex(radioIndex + 1); }
-function skipRadioPrev() { playRadioIndex(radioIndex - 1); }
-
-function stopRadio() {
-  audio.pause();
-  isRadioPlaying = false;
-  updatePlayButtons(false);
-  animateVisualizer(false);
+function skipRadioPrev(){
+  var pl=getBroadcastPlaylist(); if(pl.length===0) return;
+  var idx=(currentAirIndex-1+pl.length)%pl.length;
+  var durs=pl.map(function(t){ return parseDuration(t.duration); });
+  playFromState({index:idx,offset:0,track:pl[idx],playlist:pl,durations:durs});
 }
-
-function updatePlayButtons(playing) {
-  var icon = playing ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' : '<polygon points="5,3 19,12 5,21"/>';
-  document.getElementById('mainPlayIcon').innerHTML = icon;
-  document.getElementById('miniPlayIcon').innerHTML = icon;
+function stopRadio(){ audio.pause(); isRadioPlaying=false; updatePlayButtons(false); animateVisualizer(false); }
+function updatePlayButtons(playing){
+  var icon=playing?'<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>':'<polygon points="5,3 19,12 5,21"/>';
+  document.getElementById('mainPlayIcon').innerHTML=icon;
+  document.getElementById('miniPlayIcon').innerHTML=icon;
 }
-
-function updateNowPlaying(track) {
-  document.getElementById('npTitle').textContent = track.title || 'EVGENII AI RADIO';
-  document.getElementById('npArtist').textContent = track.artist || track.subtitle || 'EVGENII AI';
-  document.getElementById('playerTitle').textContent = track.title || 'EVGENII AI RADIO';
-  document.getElementById('playerArtist').textContent = track.artist || track.subtitle || 'EVGENII AI';
-  var cov = document.getElementById('npCover'), pcov = document.getElementById('playerCover');
-  if (track.cover) { cov.innerHTML = '<img src="' + track.cover + '">'; pcov.innerHTML = '<img src="' + track.cover + '">'; }
-  else { cov.innerHTML = '🎵'; pcov.innerHTML = '🎵'; }
-}
-
-function addToHistory(track) {
-  historyData.unshift({ ...track, playedAt: Date.now() });
-  if (historyData.length > 20) historyData.pop();
+function addToHistory(track){
+  historyData.unshift({...track,playedAt:Date.now()});
+  if(historyData.length>20)historyData.pop();
   renderHistory();
-  document.getElementById('tracksPlayed').textContent = historyData.length;
 }
 
-// === ВИЗУАЛИЗАТОР ===
-function initVisualizer() {
-  var wrap = document.getElementById('visualizer'); wrap.innerHTML = '';
-  for (var i = 0; i < 40; i++) { var bar = document.createElement('div'); bar.className = 'viz-bar'; wrap.appendChild(bar); }
-}
-function animateVisualizer(active) {
-  var bars = document.querySelectorAll('.viz-bar');
-  if (visualizerInterval) clearInterval(visualizerInterval);
-  if (!active) { bars.forEach(function(b) { b.style.height = '10%'; }); return; }
-  visualizerInterval = setInterval(function() { bars.forEach(function(b) { b.style.height = (Math.random() * 80 + 10) + '%'; }); }, 100);
-}
-
-// === ОЧЕРЕДЬ И ИСТОРИЯ ===
-function renderQueue() {
-  var list = document.getElementById('queueList');
-  if (queueData.length === 0) { list.innerHTML = '<div class="empty-state">Очередь пуста</div>'; return; }
-  list.innerHTML = queueData.map(function(t, i) {
-    var cover = t.cover ? '<img src="' + t.cover + '">' : '🎵';
-    return '<div class="queue-item"><div class="queue-number">' + (i+1) + '</div><div class="queue-cover">' + cover + '</div><div class="queue-info"><div class="queue-title">' + escapeHtml(t.title) + '</div><div class="queue-artist">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><div class="queue-time">' + (t.duration || '--:--') + '</div></div>';
+// ============ ОТОБРАЖЕНИЕ ============
+function renderQueue(){
+  var list=document.getElementById('queueList');
+  if(queueData.length===0){ list.innerHTML='<div class="empty-state">Очередь пуста — эфир крутит базу треков</div>'; return; }
+  list.innerHTML=queueData.map(function(t,i){
+    var cover=t.cover?'<img src="'+t.cover+'">':'🎵';
+    return '<div class="queue-item"><div class="queue-number">'+(i+1)+'</div><div class="queue-cover">'+cover+'</div><div class="queue-info"><div class="queue-title">'+escapeHtml(t.title)+'</div><div class="queue-artist">'+escapeHtml(t.subtitle||'EVGENII AI')+'</div></div><div class="queue-time">'+(t.duration||'--:--')+'</div></div>';
   }).join('');
 }
-function renderHistory() {
-  var list = document.getElementById('historyList');
-  if (historyData.length === 0) { list.innerHTML = '<div class="empty-state">Эфир только начался</div>'; return; }
-  list.innerHTML = historyData.slice(0, 10).map(function(t) {
-    var cover = t.cover ? '<img src="' + t.cover + '">' : '🎵';
-    return '<div class="history-item"><div class="history-cover">' + cover + '</div><div class="history-info"><div class="history-title">' + escapeHtml(t.title) + '</div><div class="history-artist">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><div class="history-time">' + (t.duration || '') + '</div></div>';
+function renderHistory(){
+  var list=document.getElementById('historyList');
+  if(historyData.length===0){ list.innerHTML='<div class="empty-state">Эфир только начался</div>'; return; }
+  list.innerHTML=historyData.slice(0,10).map(function(t){
+    var cover=t.cover?'<img src="'+t.cover+'">':'🎵';
+    return '<div class="history-item"><div class="history-cover">'+cover+'</div><div class="history-info"><div class="history-title">'+escapeHtml(t.title)+'</div><div class="history-artist">'+escapeHtml(t.subtitle||'EVGENII AI')+'</div></div><div class="history-time">'+(t.duration||'')+'</div></div>';
   }).join('');
 }
 
-// === ЗАГРУЗКА ДАННЫХ ===
-function loadData() {
-  if (!db) return;
-  db.collection('tracks').orderBy('createdAt', 'desc').onSnapshot(function(s) {
-    tracksData = []; s.forEach(function(d) { tracksData.push({ id: d.id, ...d.data() }); }); renderAdminTracks();
-  });
-  db.collection('radioQueue').orderBy('position').onSnapshot(function(s) {
-    queueData = []; s.forEach(function(d) { queueData.push({ id: d.id, ...d.data() }); }); renderQueue(); renderAdminQueue();
-  });
-  db.collection('settings').doc('radio').onSnapshot(function(d) {
-    if (d.exists) { radioSettings = { ...radioSettings, ...d.data() }; document.getElementById('listenersCount').textContent = radioSettings.fakeListeners || 0; }
-  });
+// ============ ЗАГРУЗКА ДАННЫХ ============
+function loadData(){
+  if(!db) return;
+  db.collection('tracks').orderBy('createdAt','desc').onSnapshot(function(s){
+    tracksData=[]; s.forEach(function(d){ tracksData.push({id:d.id,...d.data()}); });
+    renderAdminTracks();
+  },function(e){ console.error('tracks:',e); toast('❌ Ошибка загрузки треков: '+e.code,'err'); });
+  db.collection('radioQueue').orderBy('position').onSnapshot(function(s){
+    queueData=[]; s.forEach(function(d){ queueData.push({id:d.id,...d.data()}); });
+    renderQueue(); renderAdminQueue();
+  },function(e){ console.error('queue:',e); toast('❌ Ошибка загрузки очереди: '+e.code,'err'); });
+  db.collection('settings').doc('radio').onSnapshot(function(d){
+    if(d.exists){ radioSettings={...radioSettings,...d.data()}; fillAdminAirFields(); }
+  },function(e){ console.error('settings:',e); });
 }
 
-// === АДМИН ТРЕКИ ===
-function renderAdminTracks() {
-  var list = document.getElementById('adminTracksList'); if (!list) return;
-  if (tracksData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет треков</div>'; return; }
-  list.innerHTML = tracksData.map(function(t) {
-    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:0.9rem;">' + escapeHtml(t.title) + '</div><div style="font-size:0.75rem;color:var(--text-secondary);">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><div style="display:flex;gap:6px;"><button class="btn-ghost" style="padding:6px 10px;font-size:0.75rem;" onclick="addToQueue(\'' + t.id + '\')">➕ В очередь</button><button class="btn-ghost danger" style="padding:6px 10px;font-size:0.75rem;" onclick="deleteTrack(\'' + t.id + '\')">🗑️</button></div></div>';
+// ============ АДМИН: ЭФИР ============
+function fillAdminAirFields(){
+  var su=document.getElementById('streamUrl'); if(su) su.value=radioSettings.streamUrl||'';
+  var sn=document.getElementById('stationName'); if(sn) sn.value=radioSettings.stationName||'';
+  var fl=document.getElementById('fakeListeners'); if(fl) fl.value=radioSettings.fakeListeners||0;
+  var card=document.getElementById('airStatusCard');
+  var title=document.getElementById('airStatusTitle');
+  var sub=document.getElementById('airStatusSub');
+  var tog=document.getElementById('airToggle');
+  if(!card) return;
+  if(radioSettings.airOn){
+    card.classList.add('on'); card.classList.remove('off');
+    title.textContent='🟢 ЭФИР ЗАПУЩЕН';
+    var since=radioSettings.airStartedAt?Math.floor((Date.now()-radioSettings.airStartedAt)/1000):0;
+    sub.textContent='В эфире: '+fmtHMS(since)+' · Плейлист: '+getBroadcastPlaylist()+' треков'.replace('треков','')+(getBroadcastPlaylist().length)+' треков';
+    sub.textContent='В эфире: '+fmtHMS(since)+' · Плейлист: '+getBroadcastPlaylist().length+' треков';
+    tog.classList.add('active');
+  } else {
+    card.classList.remove('on'); card.classList.add('off');
+    title.textContent='🔴 ЭФИР ОТКЛЮЧЁН';
+    sub.textContent='Слушатели не могут включить радио';
+    tog.classList.remove('active');
+  }
+}
+function toggleAir(){
+  if(!db) return;
+  var newVal=!radioSettings.airOn;
+  var data={ airOn:newVal };
+  if(newVal) data.airStartedAt=Date.now();
+  db.collection('settings').doc('radio').set(data,{merge:true})
+  .then(function(){ toast(newVal?'✅ Эфир ЗАПУЩЕН — таймер пошёл':'⛔ Эфир ОСТАНОВЛЕН','ok'); })
+  .catch(function(e){ toast('❌ '+e.code+' — опубликуй правила Firestore!','err'); });
+}
+function restartAir(){
+  if(!db) return;
+  db.collection('settings').doc('radio').set({ airOn:true, airStartedAt:Date.now() },{merge:true})
+  .then(function(){ toast('🔄 Эфир перезапущен с нуля','ok'); })
+  .catch(function(e){ toast('❌ '+e.code,'err'); });
+}
+function testWrite(){
+  if(!db) return;
+  toast('🧪 Тестирую запись...');
+  var ref=db.collection('radioQueue').doc('_test_'+Date.now());
+  ref.set({title:'_test',position:99999})
+  .then(function(){ return ref.delete(); })
+  .then(function(){ toast('✅ Firestore работает: запись и удаление ОК','ok'); })
+  .catch(function(e){ toast('❌ БЛОКИРУЕТ FIRESTORE ('+e.code+'). Опубликуй правила с radioQueue!','err'); });
+}
+function saveStreamSettings(){
+  if(!db) return;
+  var url=document.getElementById('streamUrl').value.trim();
+  var name=document.getElementById('stationName').value.trim();
+  var listeners=parseInt(document.getElementById('fakeListeners').value)||0;
+  db.collection('settings').doc('radio').set({streamUrl:url,stationName:name,fakeListeners:listeners},{merge:true})
+  .then(function(){ document.getElementById('streamStatus').textContent='✅ Сохранено'; listenersBase=-1; })
+  .catch(function(e){ document.getElementById('streamStatus').textContent='❌ '+e.code; });
+}
+
+// ============ АДМИН: ОЧЕРЕДЬ ============
+function renderAdminQueue(){
+  var list=document.getElementById('adminQueueList'); if(!list) return;
+  if(queueData.length===0){ list.innerHTML='<div style="text-align:center;color:var(--text-secondary);padding:20px;">Очередь пуста</div>'; return; }
+  list.innerHTML=queueData.map(function(t,i){
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;"><div style="font-weight:600;font-size:.9rem;">'+(i+1)+'. '+escapeHtml(t.title)+'</div><div style="font-size:.75rem;color:var(--text-secondary);">'+escapeHtml(t.subtitle||'EVGENII AI')+' · '+(t.duration||'')+'</div></div><button class="btn-ghost danger" style="padding:6px 12px;font-size:.75rem;" onclick="removeFromQueue(\''+t.id+'\')">✕ Удалить</button></div>';
   }).join('');
 }
-function addTrack() {
-  var title = document.getElementById('adminTrackTitle').value.trim(), file = document.getElementById('adminTrackFile').value.trim();
-  if (!title || !file) { document.getElementById('adminTrackStatus').textContent = '⚠️ Заполните название и URL'; return; }
-  db.collection('tracks').add({ title: title, subtitle: document.getElementById('adminTrackSubtitle').value.trim() || 'EVGENII AI', file: file, cover: document.getElementById('adminTrackCover').value.trim(), duration: document.getElementById('adminTrackDuration').value.trim(), createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function() {
-    document.getElementById('adminTrackStatus').textContent = '✅ Добавлено';
-    ['adminTrackTitle','adminTrackSubtitle','adminTrackFile','adminTrackCover','adminTrackDuration'].forEach(function(id) { document.getElementById(id).value = ''; });
-  }).catch(function(e) { document.getElementById('adminTrackStatus').textContent = '❌ ' + e.message; });
+function removeFromQueue(id){
+  if(!db) return;
+  db.collection('radioQueue').doc(id).delete()
+  .then(function(){ toast('🗑 Трек удалён из очереди','ok'); })
+  .catch(function(e){ toast('❌ Удаление заблокировано: '+e.code+' → опубликуй правила Firestore','err'); });
 }
-function deleteTrack(id) { if (confirm('Удалить трек?')) db.collection('tracks').doc(id).delete(); }
-
-function addToQueue(trackId) {
-  var track = tracksData.find(function(t) { return t.id === trackId; });
-  if (!track) { alert('⚠️ Трек не найден'); return; }
-  var st = document.getElementById('adminQueueStatus');
-  if (st) { st.textContent = '⏳ Добавляю...'; st.className = 'form-status'; }
+function clearQueue(){
+  if(!db) return;
+  if(queueData.length===0){ toast('Очередь уже пуста'); return; }
+  if(!confirm('Удалить ВСЕ '+queueData.length+' треков из очереди?')) return;
+  var promises=queueData.map(function(t){ return db.collection('radioQueue').doc(t.id).delete(); });
+  Promise.all(promises)
+  .then(function(){ toast('🗑 Очередь полностью очищена','ok'); })
+  .catch(function(e){ toast('❌ '+e.code+' → опубликуй правила Firestore','err'); });
+}
+function addToQueue(trackId){
+  var track=tracksData.find(function(t){ return t.id===trackId; });
+  if(!track){ toast('⚠️ Трек не найден','err'); return; }
   db.collection('radioQueue').add({
-    title: track.title, subtitle: track.subtitle || 'EVGENII AI',
-    file: track.file, cover: track.cover || '', duration: track.duration || '',
-    position: queueData.length, addedAt: firebase.firestore.FieldValue.serverTimestamp()
-  }).then(function() {
-    if (st) { st.textContent = '✅ «' + track.title + '» в очереди эфира!'; st.className = 'form-status success'; setTimeout(function(){ st.textContent = ''; }, 2500); }
-  }).catch(function(e) {
-    if (st) { st.textContent = '❌ Ошибка: ' + e.message; st.className = 'form-status error'; }
-    alert('❌ Не удалось добавить в очередь:\n' + e.message + '\n\n→ Проверь правила Firestore (коллекция radioQueue)');
-  });
-}
-function renderAdminQueue() {
-  var list = document.getElementById('adminQueueList'); if (!list) return;
-  if (queueData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">Очередь пуста</div>'; return; }
-  list.innerHTML = queueData.map(function(t, i) {
-    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;"><div style="font-weight:600;font-size:0.9rem;">' + (i+1) + '. ' + escapeHtml(t.title) + '</div><div style="font-size:0.75rem;color:var(--text-secondary);">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><button class="btn-ghost danger" style="padding:6px 10px;font-size:0.75rem;" onclick="removeFromQueue(\'' + t.id + '\')">✕</button></div>';
-  }).join('');
-}
-function removeFromQueue(id) { db.collection('radioQueue').doc(id).delete().catch(function(e) { alert('❌ ' + e.message); }); }
-function saveStreamSettings() {
-  var url = document.getElementById('streamUrl').value.trim(), name = document.getElementById('stationName').value.trim(), listeners = parseInt(document.getElementById('fakeListeners').value) || 0;
-  db.collection('settings').doc('radio').set({ streamUrl: url, stationName: name, fakeListeners: listeners }, { merge: true }).then(function() { document.getElementById('streamStatus').textContent = '✅ Сохранено'; }).catch(function(e) { document.getElementById('streamStatus').textContent = '❌ ' + e.message; });
+    title:track.title, subtitle:track.subtitle||'EVGENII AI',
+    file:track.file, cover:track.cover||'', duration:track.duration||'',
+    position:queueData.length, addedAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){ toast('✅ «'+track.title+'» добавлен в очередь','ok'); })
+  .catch(function(e){ toast('❌ '+e.code+' → опубликуй правила Firestore','err'); });
 }
 
-// === ЧАТ ===
-var discussionsUnsubscribe = null, discussionsData = [];
-function loadDiscussions() {
-  if (!db) return; if (discussionsUnsubscribe) discussionsUnsubscribe();
-  discussionsUnsubscribe = db.collection('discussions').orderBy('createdAt', 'desc').limit(100).onSnapshot(function(s) {
-    discussionsData = []; s.forEach(function(d) { discussionsData.push({ id: d.id, ...d.data() }); }); renderDiscussions(); renderAdminChat();
-  });
-}
-function renderDiscussions() {
-  var list = document.getElementById('discussionsList'), count = document.getElementById('discussionsCount');
-  if (discussionsData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:40px 20px;">💬 Пока пусто. Будь первым!</div>'; if (count) count.textContent = '0'; return; }
-  if (count) count.textContent = discussionsData.length;
-  list.innerHTML = discussionsData.slice().reverse().map(function(d) {
-    return '<div class="discussion-item"><div class="discussion-avatar">' + escapeHtml((d.userName || '?')[0].toUpperCase()) + '</div><div class="discussion-bubble"><div class="discussion-author">' + escapeHtml(d.userName) + '</div><div class="discussion-text">' + escapeHtml(d.text) + '</div></div></div>';
-  }).join(''); list.scrollTop = list.scrollHeight;
-}
-function renderAdminChat() {
-  var list = document.getElementById('adminChatList'); if (!list) return;
-  if (discussionsData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет сообщений</div>'; return; }
-  list.innerHTML = discussionsData.slice().reverse().map(function(d) {
-    return '<div style="padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);margin-bottom:8px;"><div style="font-weight:600;color:var(--accent-cyan);">' + escapeHtml(d.userName) + '</div><div style="font-size:0.85rem;color:var(--text-secondary);">' + escapeHtml(d.text) + '</div></div>';
+// ============ АДМИН: ТРЕКИ ============
+function renderAdminTracks(){
+  var list=document.getElementById('adminTracksList'); if(!list) return;
+  if(tracksData.length===0){ list.innerHTML='<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет треков</div>'; return; }
+  list.innerHTML=tracksData.map(function(t){
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:.9rem;">'+escapeHtml(t.title)+'</div><div style="font-size:.75rem;color:var(--text-secondary);">'+escapeHtml(t.subtitle||'EVGENII AI')+' · '+(t.duration||'')+'</div></div><div style="display:flex;gap:6px;"><button class="btn-ghost" style="padding:6px 10px;font-size:.75rem;" onclick="addToQueue(\''+t.id+'\')">➕ В очередь</button><button class="btn-ghost danger" style="padding:6px 10px;font-size:.75rem;" onclick="deleteTrack(\''+t.id+'\')">🗑️</button></div></div>';
   }).join('');
 }
-function sendDiscussion() {
-  var input = document.getElementById('discussionInput'), text = input.value.trim(); if (!text) return;
-  var userName = localStorage.getItem('evgenii_user') || 'Гость';
-  db.collection('discussions').add({ userName: userName, text: text, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function() { input.value = ''; });
+function addTrack(){
+  var title=document.getElementById('adminTrackTitle').value.trim();
+  var file=document.getElementById('adminTrackFile').value.trim();
+  var dur=document.getElementById('adminTrackDuration').value.trim();
+  if(!title||!file){ document.getElementById('adminTrackStatus').textContent='⚠️ Название и URL обязательны'; return; }
+  db.collection('tracks').add({
+    title:title, subtitle:document.getElementById('adminTrackSubtitle').value.trim()||'EVGENII AI',
+    file:file, cover:document.getElementById('adminTrackCover').value.trim(),
+    duration:dur||'3:00', createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){
+    document.getElementById('adminTrackStatus').textContent='✅ Добавлено';
+    ['adminTrackTitle','adminTrackSubtitle','adminTrackFile','adminTrackCover','adminTrackDuration'].forEach(function(id){ document.getElementById(id).value=''; });
+  }).catch(function(e){ document.getElementById('adminTrackStatus').textContent='❌ '+e.code; });
 }
-document.getElementById('discussionInput').addEventListener('keydown', function(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendDiscussion(); } });
+function deleteTrack(id){
+  if(!confirm('Удалить трек из базы?')) return;
+  db.collection('tracks').doc(id).delete().catch(function(e){ toast('❌ '+e.code,'err'); });
+}
 
-// === КОНТАКТ ===
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-  e.preventDefault(); var fd = new FormData(this);
-  var msg = '📩 <b>СООБЩЕНИЕ С РАДИО</b>\n👤 ' + fd.get('name') + '\n📞 ' + (fd.get('contact') || '—') + '\n💬 ' + fd.get('message');
-  fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg, parse_mode: 'HTML' }) }).then(function(r) { return r.json(); }).then(function(d) {
-    if (d.ok) { document.getElementById('formStatus').textContent = '✅ Отправлено!'; document.getElementById('contactForm').reset(); }
+// ============ ЧАТ ============
+var discussionsUnsubscribe=null, discussionsData=[];
+function loadDiscussions(){
+  if(!db) return; if(discussionsUnsubscribe)discussionsUnsubscribe();
+  discussionsUnsubscribe=db.collection('discussions').orderBy('createdAt','desc').limit(100).onSnapshot(function(s){
+    discussionsData=[]; s.forEach(function(d){ discussionsData.push({id:d.id,...d.data()}); });
+    renderDiscussions(); renderAdminChat();
+  });
+}
+function renderDiscussions(){
+  var list=document.getElementById('discussionsList'), count=document.getElementById('discussionsCount');
+  if(discussionsData.length===0){ list.innerHTML='<div style="text-align:center;color:var(--text-secondary);padding:40px 20px;">💬 Пока пусто. Будь первым!</div>'; if(count)count.textContent='0'; return; }
+  if(count)count.textContent=discussionsData.length;
+  list.innerHTML=discussionsData.slice().reverse().map(function(d){
+    return '<div class="discussion-item"><div class="discussion-avatar">'+escapeHtml((d.userName||'?')[0].toUpperCase())+'</div><div class="discussion-bubble"><div class="discussion-author">'+escapeHtml(d.userName)+'</div><div class="discussion-text">'+escapeHtml(d.text)+'</div></div></div>';
+  }).join(''); list.scrollTop=list.scrollHeight;
+}
+function renderAdminChat(){
+  var list=document.getElementById('adminChatList'); if(!list) return;
+  if(discussionsData.length===0){ list.innerHTML='<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет сообщений</div>'; return; }
+  list.innerHTML=discussionsData.slice().reverse().map(function(d){
+    return '<div style="padding:12px;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid var(--glass-border);margin-bottom:8px;"><div style="font-weight:600;color:var(--accent-cyan);">'+escapeHtml(d.userName)+'</div><div style="font-size:.85rem;color:var(--text-secondary);">'+escapeHtml(d.text)+'</div></div>';
+  }).join('');
+}
+function sendDiscussion(){
+  var input=document.getElementById('discussionInput'), text=input.value.trim(); if(!text) return;
+  db.collection('discussions').add({ userName:localStorage.getItem('evgenii_user')||'Гость', text:text, createdAt:firebase.firestore.FieldValue.serverTimestamp() })
+  .then(function(){ input.value=''; }).catch(function(e){ toast('❌ '+e.code,'err'); });
+}
+document.getElementById('discussionInput').addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); sendDiscussion(); } });
+
+// ============ КОНТАКТ ============
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault(); var fd=new FormData(this);
+  var msg='📩 <b>С РАДИО</b>\n👤 '+fd.get('name')+'\n📞 '+(fd.get('contact')||'—')+'\n💬 '+fd.get('message');
+  fetch('https://api.telegram.org/bot'+TELEGRAM_BOT_TOKEN+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text:msg,parse_mode:'HTML'})})
+  .then(function(r){return r.json();}).then(function(d){
+    if(d.ok){ document.getElementById('formStatus').textContent='✅ Отправлено!'; document.getElementById('contactForm').reset(); }
     else throw new Error();
-  }).catch(function() { document.getElementById('formStatus').textContent = '❌ Ошибка'; });
+  }).catch(function(){ document.getElementById('formStatus').textContent='❌ Ошибка (нужен VPN?)'; });
 });
 
-// === АДМИН НАВИГАЦИЯ ===
-function showAdminLogin() { navigateTo('adminPage'); document.getElementById('adminLoginSection').style.display = 'block'; document.getElementById('adminDashboard').classList.remove('active'); }
-function showAdminSubView(v) {
-  ['adminDashboard','adminStreamView','adminQueueView','adminTracksView','adminChatView'].forEach(function(x) { var el = document.getElementById(x); if (el) el.classList.remove('active'); });
-  var t = document.getElementById(v); if (t) t.classList.add('active'); window.scrollTo(0, 0);
+// ============ АДМИН НАВИГАЦИЯ ============
+function showAdminLogin(){
+  navigateTo('adminPage');
+  document.getElementById('adminLoginSection').style.display='block';
+  document.getElementById('adminDashboard').classList.remove('active');
 }
-function adminLogin() {
-  var email = document.getElementById('adminEmailInput').value.trim(), pass = document.getElementById('adminPasswordInput').value;
-  firebase.auth().signInWithEmailAndPassword(email, pass).then(function() {
-    isAdminLoggedIn = true; document.getElementById('adminLoginSection').style.display = 'none'; showAdminSubView('adminDashboard');
-    db.collection('settings').doc('radio').get().then(function(d) {
-      if (d.exists) { document.getElementById('streamUrl').value = d.data().streamUrl || ''; document.getElementById('stationName').value = d.data().stationName || ''; document.getElementById('fakeListeners').value = d.data().fakeListeners || 0; }
-    });
-  }).catch(function(e) { document.getElementById('adminLoginStatus').textContent = '❌ Ошибка входа'; });
-}
-
-// === ЛИЦЕНЗИЯ И ТЕХ.РАБОТЫ ===
-function isLicenseAccepted() { try { return localStorage.getItem('evgenii_radio_agreement') === 'true'; } catch(e) { return false; } }
-function openLicenseModal(force) {
-  licenseForceMode = force; licenseCheckboxChecked = isLicenseAccepted();
-  var wrapper = document.getElementById('licenseCheckboxWrapper'), checkbox = document.getElementById('licenseCheckbox'), icon = document.getElementById('licenseCheckIcon'), agreeBtn = document.getElementById('licenseAgreeBtn');
-  if (licenseCheckboxChecked) { wrapper.style.borderColor = 'var(--success)'; checkbox.style.background = 'var(--success)'; icon.style.opacity = '1'; agreeBtn.disabled = false; }
-  else { wrapper.style.borderColor = 'var(--glass-border)'; checkbox.style.background = 'transparent'; icon.style.opacity = '0'; agreeBtn.disabled = true; }
-  document.getElementById('licenseModal').classList.add('active'); document.body.style.overflow = 'hidden';
-}
-function closeLicenseModal() { if (licenseForceMode) return; document.getElementById('licenseModal').classList.remove('active'); document.body.style.overflow = ''; }
-function toggleLicenseCheckbox() {
-  licenseCheckboxChecked = !licenseCheckboxChecked;
-  var wrapper = document.getElementById('licenseCheckboxWrapper'), checkbox = document.getElementById('licenseCheckbox'), icon = document.getElementById('licenseCheckIcon'), agreeBtn = document.getElementById('licenseAgreeBtn');
-  if (licenseCheckboxChecked) { wrapper.style.borderColor = 'var(--success)'; checkbox.style.background = 'var(--success)'; icon.style.opacity = '1'; agreeBtn.disabled = false; }
-  else { wrapper.style.borderColor = 'var(--glass-border)'; checkbox.style.background = 'transparent'; icon.style.opacity = '0'; agreeBtn.disabled = true; }
-}
-function acceptLicense() { if (!licenseCheckboxChecked) return; try { localStorage.setItem('evgenii_radio_agreement', 'true'); } catch(e) {} licenseForceMode = false; closeLicenseModal(); }
-
-function loadMaintenanceSettings() {
-  if (!db) return; if (maintenanceUnsubscribe) maintenanceUnsubscribe();
-  maintenanceUnsubscribe = db.collection('settings').doc('radioMaintenance').onSnapshot(function(doc) {
-    siteMaintenance = doc.exists ? (doc.data().siteMode || false) : false;
-    var screen = document.getElementById('siteMaintenanceScreen');
-    if (siteMaintenance && !isAdminLoggedIn) screen.classList.add('active'); else screen.classList.remove('active');
+function showAdminSubView(v){
+  ['adminDashboard','adminAirView','adminQueueView','adminTracksView','adminChatView'].forEach(function(x){
+    var el=document.getElementById(x); if(el)el.classList.remove('active');
   });
+  var t=document.getElementById(v); if(t)t.classList.add('active');
+  if(v==='adminAirView') fillAdminAirFields();
+  window.scrollTo(0,0);
 }
-function showMaintenanceAdminModal() { document.getElementById('maintenanceAdminModal').classList.add('active'); }
-function closeMaintenanceAdminModal() { document.getElementById('maintenanceAdminModal').classList.remove('active'); }
-function maintenanceAdminLogin() {
-  var email = document.getElementById('maintenanceAdminEmail').value.trim(), pass = document.getElementById('maintenanceAdminPassword').value, status = document.getElementById('maintenanceAdminStatus');
-  if (!email || !pass) { status.textContent = '⚠️ Введите данные'; status.className = 'form-status error'; return; }
-  firebase.auth().signInWithEmailAndPassword(email, pass).then(function() {
-    isAdminLoggedIn = true; closeMaintenanceAdminModal(); loadMaintenanceSettings();
-    var savedName = localStorage.getItem('evgenii_user') || 'Админ'; showMainScreen(savedName); navigateTo('adminPage');
-  }).catch(function() { status.textContent = '❌ Ошибка входа'; status.className = 'form-status error'; });
-}
-
-// === УТИЛИТЫ ===
-function escapeHtml(t) { if (!t) return ''; var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-function getGreeting(h) { if (h >= 5 && h < 12) return 'ДОБРОЕ УТРО'; if (h >= 12 && h < 17) return 'ДОБРЫЙ ДЕНЬ'; if (h >= 17 && h < 22) return 'ДОБРЫЙ ВЕЧЕР'; return 'ДОБРОЙ НОЧИ'; }
-function getLoginGreeting(h) { if (h >= 5 && h < 12) return 'Доброе утро'; if (h >= 12 && h < 17) return 'Добрый день'; if (h >= 17 && h < 22) return 'Добрый вечер'; return 'Доброй ночи'; }
-function navigateTo(p) {
-  var cur = document.querySelector('.page.active'); if (cur) cur.classList.remove('active');
-  document.getElementById(p).classList.add('active'); window.scrollTo(0, 0);
-  if (p === 'discussionsPage') loadDiscussions();
-  if (p === 'adminPage' && !isAdminLoggedIn) showAdminLogin();
-}
-function goBack() { navigateTo('homePage'); }
-function copyCardNumber() {
-  var num = '2204311007219604', toast = document.getElementById('copyToast');
-  if (navigator.clipboard) navigator.clipboard.writeText(num).then(function() { toast.classList.add('show'); setTimeout(function() { toast.classList.remove('show'); }, 2500); });
+function adminLogin(){
+  var email=document.getElementById('adminEmailInput').value.trim();
+  var pass=document.getElementById('adminPasswordInput').value;
+  var st=document.getElementById('adminLoginStatus');
+  st.textContent='⏳ Проверка...';
+  firebase.auth().signInWithEmailAndPassword(email,pass).then(function(){
+    isAdminLoggedIn=true; st.textContent='✅ Успешно!'; st.className='form-status success';
+    setTimeout(function(){
+      document.getElementById('adminLoginSection').style.display='none';
+      showAdminSubView('adminDashboard');
+    },400);
+  }).catch(function(e){ st.textContent='❌ '+(e.code==='auth/invalid-credential'?'Неверный email или пароль':e.code); st.className='form-status error'; });
 }
 
-// === ИНИЦИАЛИЗАЦИЯ ===
-setInterval(function() {
-  var s = Math.floor((Date.now() - startTime) / 1000), m = Math.floor(s / 60), sec = s % 60;
-  document.getElementById('uptime').textContent = String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
-}, 1000);
+// ============ УТИЛИТЫ ============
+function escapeHtml(t){ if(!t)return''; var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+function getGreeting(h){ if(h>=5&&h<12)return'ДОБРОЕ УТРО'; if(h>=12&&h<17)return'ДОБРЫЙ ДЕНЬ'; if(h>=17&&h<22)return'ДОБРЫЙ ВЕЧЕР'; return'ДОБРОЙ НОЧИ'; }
+function getLoginGreeting(h){ if(h>=5&&h<12)return'Доброе утро'; if(h>=12&&h<17)return'Добрый день'; if(h>=17&&h<22)return'Добрый вечер'; return'Доброй ночи'; }
+function navigateTo(p){
+  var cur=document.querySelector('.page.active'); if(cur)cur.classList.remove('active');
+  document.getElementById(p).classList.add('active'); window.scrollTo(0,0);
+  if(p==='discussionsPage')loadDiscussions();
+  if(p==='adminPage'&&!isAdminLoggedIn)showAdminLogin();
+}
+function goBack(){ navigateTo('homePage'); }
+function copyCardNumber(){
+  var num='2204311007219604';
+  if(navigator.clipboard)navigator.clipboard.writeText(num).then(function(){ toast('✅ Номер скопирован','ok'); });
+}
 
-document.getElementById('loginGreeting').textContent = getLoginGreeting(new Date().getHours());
-var saved = localStorage.getItem('evgenii_user');
-if (saved) showMainScreen(saved);
-document.getElementById('loginForm').addEventListener('submit', function(e) {
-  e.preventDefault(); var name = document.getElementById('nameInput').value.trim();
-  if (name) { localStorage.setItem('evgenii_user', name); showMainScreen(name); }
+// ============ СОБЫТИЯ АУДИО ============
+audio.addEventListener('play',function(){ isRadioPlaying=true; updatePlayButtons(true); animateVisualizer(true); });
+audio.addEventListener('pause',function(){ isRadioPlaying=false; updatePlayButtons(false); animateVisualizer(false); });
+audio.addEventListener('ended',function(){
+  // Синхронизация с часами эфира: следующий трек по кругу
+  var pl=getBroadcastPlaylist(); if(pl.length===0) return;
+  var idx=(currentAirIndex+1)%pl.length;
+  var durs=pl.map(function(t){ return parseDuration(t.duration); });
+  playFromState({index:idx,offset:0,track:pl[idx],playlist:pl,durations:durs});
 });
-function showMainScreen(name) {
+audio.addEventListener('error',function(){
+  if(isRadioPlaying){ toast('⚠️ Трек не загрузился — пропускаю','err'); skipRadioNext(); }
+});
+
+// ============ СТАРТ ============
+initVisualizer();
+document.getElementById('loginGreeting').textContent=getLoginGreeting(new Date().getHours());
+var saved=localStorage.getItem('evgenii_user');
+if(saved) showMainScreen(saved);
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('nameInput').value.trim();
+  if(name){ localStorage.setItem('evgenii_user',name); showMainScreen(name); }
+});
+function showMainScreen(name){
   document.getElementById('loginScreen').classList.add('hidden');
-  document.getElementById('headerName').textContent = name.toUpperCase();
-  document.getElementById('headerGreeting').textContent = getGreeting(new Date().getHours());
-  initVisualizer(); loadData(); loadMaintenanceSettings();
-  if (!isLicenseAccepted()) setTimeout(function() { openLicenseModal(true); }, 400);
+  document.getElementById('headerName').textContent=name.toUpperCase();
+  document.getElementById('headerGreeting').textContent=getGreeting(new Date().getHours());
+  loadData();
 }
-document.getElementById('logoutBtn').addEventListener('click', function() {
-  firebase.auth().signOut().catch(function(){}); localStorage.removeItem('evgenii_user'); location.reload();
+document.getElementById('logoutBtn').addEventListener('click',function(){
+  firebase.auth().signOut().catch(function(){});
+  localStorage.removeItem('evgenii_user'); location.reload();
 });
-
-audio.addEventListener('play', function() { isRadioPlaying = true; updatePlayButtons(true); animateVisualizer(true); });
-audio.addEventListener('pause', function() { isRadioPlaying = false; updatePlayButtons(false); animateVisualizer(false); });
-audio.addEventListener('ended', function() {
-  playRadioIndex(radioIndex + 1);
-});
+setInterval(airTick,1000);
+setInterval(tickListeners,4000);
+airTick(); tickListeners();
 </script>
 </body>
 </html>
