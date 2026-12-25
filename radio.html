@@ -45,6 +45,7 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 .btn-ghost { padding: 12px 24px; border: 1px solid var(--glass-border); border-radius: 50px; background: transparent; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; }
 .btn-ghost:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); background: rgba(0, 240, 255, 0.05); }
 .btn-ghost.danger { border-color: rgba(255, 51, 102, 0.3); color: var(--error); }
+.btn-ghost.danger:hover { border-color: var(--error); background: rgba(255, 51, 102, 0.05); }
 .btn-text { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 0.8rem; opacity: 0.5; transition: opacity 0.3s; }
 .btn-text:hover { opacity: 1; color: var(--accent-cyan); }
 
@@ -62,6 +63,7 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 /* ШАПКА */
 .main-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; margin-bottom: 24px; position: sticky; top: 10px; z-index: 50; }
 .header-brand { font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+.header-brand a { color: inherit; text-decoration: none; }
 .live-indicator { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: rgba(255, 51, 102, 0.15); border: 1px solid var(--accent-red); border-radius: 20px; font-size: 0.65rem; font-weight: 800; letter-spacing: 2px; color: var(--accent-red); }
 .live-dot { width: 8px; height: 8px; background: var(--accent-red); border-radius: 50%; animation: livePulse 1.5s infinite; box-shadow: 0 0 10px var(--accent-red); }
 @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
@@ -158,8 +160,8 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 .player-title { font-size: 0.95rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .player-artist { font-size: 0.75rem; color: var(--text-secondary); }
 .player-controls { display: flex; align-items: center; gap: 16px; }
-.ctrl-btn { background: none; border: none; color: var(--text-primary); cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; }
-.ctrl-btn:hover { color: var(--accent-red); }
+.ctrl-btn { background: none; border: none; color: var(--text-primary); cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+.ctrl-btn:hover { transform: scale(1.1); color: var(--accent-red); }
 .ctrl-btn.play-btn { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-red), var(--accent-magenta)); color: #fff; box-shadow: 0 4px 15px rgba(255, 51, 102, 0.3); }
 .ctrl-btn.play-btn svg { width: 18px; height: 18px; fill: #fff; }
 
@@ -205,7 +207,6 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <div style="color:var(--text-secondary);max-width:400px;margin-bottom:30px;">Радио временно недоступно.<br>Мы настраиваем новое оборудование.<br><br><strong style="color:var(--accent-gold)">Скоро всё заработает!</strong></div>
 <button class="btn-text" onclick="showMaintenanceAdminModal()" style="font-size:1.5rem;opacity:0.3;">⚙️</button>
 </div>
-
 <div class="modal-overlay" id="maintenanceAdminModal">
 <div class="modal-content">
 <div class="modal-header">🔐 ВХОД ДЛЯ АДМИНА</div>
@@ -253,7 +254,7 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <!-- ГЛАВНАЯ РАДИО -->
 <div class="page active" id="homePage">
 <header class="main-header glass-panel">
-<div class="header-brand"><a href="index.html" style="color:inherit;text-decoration:none;">←</a> EVGENII<span class="ai-badge">AI</span> <span class="live-indicator"><span class="live-dot"></span>LIVE</span></div>
+<div class="header-brand"><a href="index.html" title="На основной сайт">←</a> EVGENII<span class="ai-badge">AI</span> <span class="live-indicator"><span class="live-dot"></span>LIVE</span></div>
 <div class="header-user">
 <span class="user-greeting" id="headerGreeting">ДОБРЫЙ ДЕНЬ</span>
 <span class="user-name" id="headerName">ГОСТЬ</span>
@@ -435,7 +436,11 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 </div>
 <div id="adminQueueView" class="admin-sub-view">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;"><button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button><h3 style="color:var(--accent-red);font-size:0.9rem;">🎵 ОЧЕРЕДЬ ЭФИРА</h3></div>
-<div class="glass-panel" style="padding:24px;"><div id="adminQueueList" style="display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;"></div></div>
+<div class="glass-panel" style="padding:24px;">
+<p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px;">Добавьте треки из базы в очередь эфира. Эфир будет крутиться по кругу.</p>
+<div id="adminQueueList" style="display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;"></div>
+<div class="form-status" id="adminQueueStatus"></div>
+</div>
 </div>
 <div id="adminTracksView" class="admin-sub-view">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;"><button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button><h3 style="color:var(--accent-red);font-size:0.9rem;">🎧 БАЗА ТРЕКОВ</h3></div>
@@ -449,11 +454,16 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <button class="btn-primary" onclick="addTrack()">ОПУБЛИКОВАТЬ</button>
 <div class="form-status" id="adminTrackStatus"></div>
 </div>
-<div class="glass-panel" style="padding:24px;"><h4 style="margin-bottom:16px;font-size:0.9rem;">📋 Все треки</h4><div id="adminTracksList" style="display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;"></div></div>
+<div class="glass-panel" style="padding:24px;">
+<h4 style="margin-bottom:16px;font-size:0.9rem;">📋 Все треки</h4>
+<div id="adminTracksList" style="display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;"></div>
+</div>
 </div>
 <div id="adminChatView" class="admin-sub-view">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;"><button class="btn-ghost" onclick="showAdminSubView('adminDashboard')">← Назад</button><h3 style="color:var(--accent-red);font-size:0.9rem;">💬 МОДЕРАЦИЯ ЧАТА</h3></div>
-<div class="glass-panel" style="padding:24px;"><div id="adminChatList" style="max-height:500px;overflow-y:auto;"><div style="text-align:center;color:var(--text-secondary);padding:20px;">Загрузка...</div></div></div>
+<div class="glass-panel" style="padding:24px;">
+<div id="adminChatList" style="max-height:500px;overflow-y:auto;"><div style="text-align:center;color:var(--text-secondary);padding:20px;">Загрузка...</div></div>
+</div>
 </div>
 </div>
 
@@ -466,7 +476,9 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
 <div class="player-artist" id="playerArtist">LIVE STREAM</div>
 </div>
 <div class="player-controls">
+<button class="ctrl-btn" onclick="skipRadioPrev()" title="Предыдущий"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
 <button class="ctrl-btn play-btn" onclick="toggleRadio()"><svg viewBox="0 0 24 24" id="miniPlayIcon"><polygon points="5,3 19,12 5,21"/></svg></button>
+<button class="ctrl-btn" onclick="skipRadioNext()" title="Следующий"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
 </div>
 </div>
 </div>
@@ -491,218 +503,273 @@ var visualizerInterval = null;
 var startTime = Date.now();
 var siteMaintenance = false, maintenanceUnsubscribe = null;
 
-// === ЛИЦЕНЗИЯ И ТЕХ.РАБОТЫ ===
-function isLicenseAccepted() { try { return localStorage.getItem('evgenii_radio_agreement') === 'true'; } catch(e) { return false; } }
-function openLicenseModal(force) {
-licenseForceMode = force; licenseCheckboxChecked = isLicenseAccepted();
-var wrapper = document.getElementById('licenseCheckboxWrapper'), checkbox = document.getElementById('licenseCheckbox'), icon = document.getElementById('licenseCheckIcon'), agreeBtn = document.getElementById('licenseAgreeBtn');
-if (licenseCheckboxChecked) { wrapper.style.borderColor = 'var(--success)'; checkbox.style.background = 'var(--success)'; icon.style.opacity = '1'; agreeBtn.disabled = false; }
-else { wrapper.style.borderColor = 'var(--glass-border)'; checkbox.style.background = 'transparent'; icon.style.opacity = '0'; agreeBtn.disabled = true; }
-document.getElementById('licenseModal').classList.add('active'); document.body.style.overflow = 'hidden';
-}
-function closeLicenseModal() { if (licenseForceMode) return; document.getElementById('licenseModal').classList.remove('active'); document.body.style.overflow = ''; }
-function toggleLicenseCheckbox() {
-licenseCheckboxChecked = !licenseCheckboxChecked;
-var wrapper = document.getElementById('licenseCheckboxWrapper'), checkbox = document.getElementById('licenseCheckbox'), icon = document.getElementById('licenseCheckIcon'), agreeBtn = document.getElementById('licenseAgreeBtn');
-if (licenseCheckboxChecked) { wrapper.style.borderColor = 'var(--success)'; checkbox.style.background = 'var(--success)'; icon.style.opacity = '1'; agreeBtn.disabled = false; }
-else { wrapper.style.borderColor = 'var(--glass-border)'; checkbox.style.background = 'transparent'; icon.style.opacity = '0'; agreeBtn.disabled = true; }
-}
-function acceptLicense() { if (!licenseCheckboxChecked) return; try { localStorage.setItem('evgenii_radio_agreement', 'true'); } catch(e) {} licenseForceMode = false; closeLicenseModal(); }
+// === РАДИО ДВИЖОК (LOOP) ===
+var radioIndex = 0;
+var radioStarted = false;
 
-function loadMaintenanceSettings() {
-if (!db) return; if (maintenanceUnsubscribe) maintenanceUnsubscribe();
-maintenanceUnsubscribe = db.collection('settings').doc('radioMaintenance').onSnapshot(function(doc) {
-siteMaintenance = doc.exists ? (doc.data().siteMode || false) : false;
-var screen = document.getElementById('siteMaintenanceScreen');
-if (siteMaintenance && !isAdminLoggedIn) screen.classList.add('active'); else screen.classList.remove('active');
-});
+function getActiveList() {
+  return queueData.length > 0 ? queueData : tracksData;
 }
-function showMaintenanceAdminModal() { document.getElementById('maintenanceAdminModal').classList.add('active'); }
-function closeMaintenanceAdminModal() { document.getElementById('maintenanceAdminModal').classList.remove('active'); }
-function maintenanceAdminLogin() {
-var email = document.getElementById('maintenanceAdminEmail').value.trim(), pass = document.getElementById('maintenanceAdminPassword').value, status = document.getElementById('maintenanceAdminStatus');
-if (!email || !pass) { status.textContent = '⚠️ Введите данные'; status.className = 'form-status error'; return; }
-firebase.auth().signInWithEmailAndPassword(email, pass).then(function() {
-isAdminLoggedIn = true; closeMaintenanceAdminModal(); loadMaintenanceSettings();
-var savedName = localStorage.getItem('evgenii_user') || 'Админ'; showMainScreen(savedName); navigateTo('adminPage');
-}).catch(function() { status.textContent = '❌ Ошибка входа'; status.className = 'form-status error'; });
+
+function toggleRadio() {
+  if (isRadioPlaying) stopRadio();
+  else startRadio();
+}
+
+function startRadio() {
+  var url = radioSettings.streamUrl;
+  if (!url) {
+    var list = getActiveList();
+    if (list.length === 0) { alert('⚠️ Нет треков! Добавьте треки в базу или в очередь.'); return; }
+    playRadioIndex(radioIndex);
+    return;
+  }
+  audio.src = url;
+  audio.play().then(function() {
+    radioStarted = true; isRadioPlaying = true;
+    updatePlayButtons(true); animateVisualizer(true);
+    document.getElementById('stickyPlayer').classList.add('visible');
+    updateNowPlaying({ title: radioSettings.stationName, artist: 'LIVE STREAM' });
+  }).catch(function() {
+    alert('⚠️ Стрим недоступен — играем из базы треков по кругу');
+    playRadioIndex(0);
+  });
+}
+
+function playRadioIndex(i) {
+  var list = getActiveList();
+  if (list.length === 0) { stopRadio(); return; }
+  radioIndex = ((i % list.length) + list.length) % list.length;
+  var track = list[radioIndex];
+  if (!track.file) { playRadioIndex(radioIndex + 1); return; }
+  audio.src = track.file;
+  audio.play().then(function() {
+    radioStarted = true; isRadioPlaying = true;
+    updatePlayButtons(true); animateVisualizer(true);
+    document.getElementById('stickyPlayer').classList.add('visible');
+    updateNowPlaying(track);
+    addToHistory(track);
+  }).catch(function(e) {
+    console.error('Ошибка воспроизведения:', e);
+    alert('⚠️ Не удалось включить: ' + (track.title || ''));
+  });
+}
+
+function skipRadioNext() { playRadioIndex(radioIndex + 1); }
+function skipRadioPrev() { playRadioIndex(radioIndex - 1); }
+
+function stopRadio() {
+  audio.pause();
+  isRadioPlaying = false;
+  updatePlayButtons(false);
+  animateVisualizer(false);
+}
+
+function updatePlayButtons(playing) {
+  var icon = playing ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' : '<polygon points="5,3 19,12 5,21"/>';
+  document.getElementById('mainPlayIcon').innerHTML = icon;
+  document.getElementById('miniPlayIcon').innerHTML = icon;
+}
+
+function updateNowPlaying(track) {
+  document.getElementById('npTitle').textContent = track.title || 'EVGENII AI RADIO';
+  document.getElementById('npArtist').textContent = track.artist || track.subtitle || 'EVGENII AI';
+  document.getElementById('playerTitle').textContent = track.title || 'EVGENII AI RADIO';
+  document.getElementById('playerArtist').textContent = track.artist || track.subtitle || 'EVGENII AI';
+  var cov = document.getElementById('npCover'), pcov = document.getElementById('playerCover');
+  if (track.cover) { cov.innerHTML = '<img src="' + track.cover + '">'; pcov.innerHTML = '<img src="' + track.cover + '">'; }
+  else { cov.innerHTML = '🎵'; pcov.innerHTML = '🎵'; }
+}
+
+function addToHistory(track) {
+  historyData.unshift({ ...track, playedAt: Date.now() });
+  if (historyData.length > 20) historyData.pop();
+  renderHistory();
+  document.getElementById('tracksPlayed').textContent = historyData.length;
 }
 
 // === ВИЗУАЛИЗАТОР ===
 function initVisualizer() {
-var wrap = document.getElementById('visualizer'); wrap.innerHTML = '';
-for (var i = 0; i < 40; i++) { var bar = document.createElement('div'); bar.className = 'viz-bar'; wrap.appendChild(bar); }
+  var wrap = document.getElementById('visualizer'); wrap.innerHTML = '';
+  for (var i = 0; i < 40; i++) { var bar = document.createElement('div'); bar.className = 'viz-bar'; wrap.appendChild(bar); }
 }
 function animateVisualizer(active) {
-var bars = document.querySelectorAll('.viz-bar');
-if (visualizerInterval) clearInterval(visualizerInterval);
-if (!active) { bars.forEach(function(b) { b.style.height = '10%'; }); return; }
-visualizerInterval = setInterval(function() { bars.forEach(function(b) { b.style.height = (Math.random() * 80 + 10) + '%'; }); }, 100);
-}
-
-// === РАДИО ЛОГИКА ===
-function toggleRadio() { isRadioPlaying ? stopRadio() : startRadio(); }
-function startRadio() {
-var url = radioSettings.streamUrl;
-if (!url) {
-var firstTrack = queueData[0] || tracksData[0];
-if (!firstTrack) { alert('⚠️ Эфир временно недоступен'); return; }
-playTrack(firstTrack); return;
-}
-audio.src = url; audio.play().then(function() {
-isRadioPlaying = true; updatePlayButtons(true); animateVisualizer(true);
-document.getElementById('stickyPlayer').classList.add('visible');
-updateNowPlaying({ title: radioSettings.stationName, artist: 'LIVE STREAM' });
-}).catch(function(e) { alert('⚠️ Ошибка: ' + e.message); });
-}
-function stopRadio() { audio.pause(); isRadioPlaying = false; updatePlayButtons(false); animateVisualizer(false); }
-function updatePlayButtons(playing) {
-var icon = playing ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' : '<polygon points="5,3 19,12 5,21"/>';
-document.getElementById('mainPlayIcon').innerHTML = icon; document.getElementById('miniPlayIcon').innerHTML = icon;
-}
-function updateNowPlaying(track) {
-document.getElementById('npTitle').textContent = track.title || 'EVGENII AI RADIO';
-document.getElementById('npArtist').textContent = track.artist || track.subtitle || 'EVGENII AI';
-document.getElementById('playerTitle').textContent = track.title || 'EVGENII AI RADIO';
-document.getElementById('playerArtist').textContent = track.artist || track.subtitle || 'EVGENII AI';
-var cov = document.getElementById('npCover'), pcov = document.getElementById('playerCover');
-if (track.cover) { cov.innerHTML = '<img src="' + track.cover + '">'; pcov.innerHTML = '<img src="' + track.cover + '">'; }
-else { cov.innerHTML = '🎵'; pcov.innerHTML = '🎵'; }
-}
-function playTrack(track) {
-if (!track || !track.file) return;
-audio.src = track.file; audio.play().then(function() {
-isRadioPlaying = true; updatePlayButtons(true); animateVisualizer(true);
-document.getElementById('stickyPlayer').classList.add('visible');
-updateNowPlaying(track); addToHistory(track);
-}).catch(function(e) { console.error(e); });
-}
-function addToHistory(track) {
-historyData.unshift({ ...track, playedAt: Date.now() });
-if (historyData.length > 20) historyData.pop();
-renderHistory(); document.getElementById('tracksPlayed').textContent = historyData.length;
+  var bars = document.querySelectorAll('.viz-bar');
+  if (visualizerInterval) clearInterval(visualizerInterval);
+  if (!active) { bars.forEach(function(b) { b.style.height = '10%'; }); return; }
+  visualizerInterval = setInterval(function() { bars.forEach(function(b) { b.style.height = (Math.random() * 80 + 10) + '%'; }); }, 100);
 }
 
 // === ОЧЕРЕДЬ И ИСТОРИЯ ===
 function renderQueue() {
-var list = document.getElementById('queueList');
-if (queueData.length === 0) { list.innerHTML = '<div class="empty-state">Очередь пуста</div>'; return; }
-list.innerHTML = queueData.map(function(t, i) {
-var cover = t.cover ? '<img src="' + t.cover + '">' : '🎵';
-return '<div class="queue-item"><div class="queue-number">' + (i+1) + '</div><div class="queue-cover">' + cover + '</div><div class="queue-info"><div class="queue-title">' + escapeHtml(t.title) + '</div><div class="queue-artist">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><div class="queue-time">' + (t.duration || '--:--') + '</div></div>';
-}).join('');
+  var list = document.getElementById('queueList');
+  if (queueData.length === 0) { list.innerHTML = '<div class="empty-state">Очередь пуста</div>'; return; }
+  list.innerHTML = queueData.map(function(t, i) {
+    var cover = t.cover ? '<img src="' + t.cover + '">' : '🎵';
+    return '<div class="queue-item"><div class="queue-number">' + (i+1) + '</div><div class="queue-cover">' + cover + '</div><div class="queue-info"><div class="queue-title">' + escapeHtml(t.title) + '</div><div class="queue-artist">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><div class="queue-time">' + (t.duration || '--:--') + '</div></div>';
+  }).join('');
 }
 function renderHistory() {
-var list = document.getElementById('historyList');
-if (historyData.length === 0) { list.innerHTML = '<div class="empty-state">Эфир только начался</div>'; return; }
-list.innerHTML = historyData.slice(0, 10).map(function(t) {
-var cover = t.cover ? '<img src="' + t.cover + '">' : '🎵';
-return '<div class="history-item"><div class="history-cover">' + cover + '</div><div class="history-info"><div class="history-title">' + escapeHtml(t.title) + '</div><div class="history-artist">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><div class="history-time">' + (t.duration || '') + '</div></div>';
-}).join('');
+  var list = document.getElementById('historyList');
+  if (historyData.length === 0) { list.innerHTML = '<div class="empty-state">Эфир только начался</div>'; return; }
+  list.innerHTML = historyData.slice(0, 10).map(function(t) {
+    var cover = t.cover ? '<img src="' + t.cover + '">' : '🎵';
+    return '<div class="history-item"><div class="history-cover">' + cover + '</div><div class="history-info"><div class="history-title">' + escapeHtml(t.title) + '</div><div class="history-artist">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><div class="history-time">' + (t.duration || '') + '</div></div>';
+  }).join('');
 }
 
 // === ЗАГРУЗКА ДАННЫХ ===
 function loadData() {
-if (!db) return;
-db.collection('tracks').orderBy('createdAt', 'desc').onSnapshot(function(s) {
-tracksData = []; s.forEach(function(d) { tracksData.push({ id: d.id, ...d.data() }); }); renderAdminTracks();
-});
-db.collection('radioQueue').orderBy('position').onSnapshot(function(s) {
-queueData = []; s.forEach(function(d) { queueData.push({ id: d.id, ...d.data() }); }); renderQueue(); renderAdminQueue();
-});
-db.collection('settings').doc('radio').onSnapshot(function(d) {
-if (d.exists) { radioSettings = { ...radioSettings, ...d.data() }; document.getElementById('listenersCount').textContent = radioSettings.fakeListeners || 0; }
-});
+  if (!db) return;
+  db.collection('tracks').orderBy('createdAt', 'desc').onSnapshot(function(s) {
+    tracksData = []; s.forEach(function(d) { tracksData.push({ id: d.id, ...d.data() }); }); renderAdminTracks();
+  });
+  db.collection('radioQueue').orderBy('position').onSnapshot(function(s) {
+    queueData = []; s.forEach(function(d) { queueData.push({ id: d.id, ...d.data() }); }); renderQueue(); renderAdminQueue();
+  });
+  db.collection('settings').doc('radio').onSnapshot(function(d) {
+    if (d.exists) { radioSettings = { ...radioSettings, ...d.data() }; document.getElementById('listenersCount').textContent = radioSettings.fakeListeners || 0; }
+  });
 }
 
 // === АДМИН ТРЕКИ ===
 function renderAdminTracks() {
-var list = document.getElementById('adminTracksList'); if (!list) return;
-if (tracksData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет треков</div>'; return; }
-list.innerHTML = tracksData.map(function(t) {
-return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:0.9rem;">' + escapeHtml(t.title) + '</div><div style="font-size:0.75rem;color:var(--text-secondary);">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><div style="display:flex;gap:6px;"><button class="btn-ghost" style="padding:6px 10px;font-size:0.75rem;" onclick="addToQueue(\'' + t.id + '\')">➕ В очередь</button><button class="btn-ghost danger" style="padding:6px 10px;font-size:0.75rem;" onclick="deleteTrack(\'' + t.id + '\')">🗑️</button></div></div>';
-}).join('');
+  var list = document.getElementById('adminTracksList'); if (!list) return;
+  if (tracksData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет треков</div>'; return; }
+  list.innerHTML = tracksData.map(function(t) {
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:0.9rem;">' + escapeHtml(t.title) + '</div><div style="font-size:0.75rem;color:var(--text-secondary);">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><div style="display:flex;gap:6px;"><button class="btn-ghost" style="padding:6px 10px;font-size:0.75rem;" onclick="addToQueue(\'' + t.id + '\')">➕ В очередь</button><button class="btn-ghost danger" style="padding:6px 10px;font-size:0.75rem;" onclick="deleteTrack(\'' + t.id + '\')">🗑️</button></div></div>';
+  }).join('');
 }
 function addTrack() {
-var title = document.getElementById('adminTrackTitle').value.trim(), file = document.getElementById('adminTrackFile').value.trim();
-if (!title || !file) { document.getElementById('adminTrackStatus').textContent = '⚠️ Заполните название и URL'; return; }
-db.collection('tracks').add({ title: title, subtitle: document.getElementById('adminTrackSubtitle').value.trim() || 'EVGENII AI', file: file, cover: document.getElementById('adminTrackCover').value.trim(), duration: document.getElementById('adminTrackDuration').value.trim(), createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function() {
-document.getElementById('adminTrackStatus').textContent = '✅ Добавлено';
-['adminTrackTitle','adminTrackSubtitle','adminTrackFile','adminTrackCover','adminTrackDuration'].forEach(function(id) { document.getElementById(id).value = ''; });
-}).catch(function(e) { document.getElementById('adminTrackStatus').textContent = '❌ ' + e.message; });
+  var title = document.getElementById('adminTrackTitle').value.trim(), file = document.getElementById('adminTrackFile').value.trim();
+  if (!title || !file) { document.getElementById('adminTrackStatus').textContent = '⚠️ Заполните название и URL'; return; }
+  db.collection('tracks').add({ title: title, subtitle: document.getElementById('adminTrackSubtitle').value.trim() || 'EVGENII AI', file: file, cover: document.getElementById('adminTrackCover').value.trim(), duration: document.getElementById('adminTrackDuration').value.trim(), createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function() {
+    document.getElementById('adminTrackStatus').textContent = '✅ Добавлено';
+    ['adminTrackTitle','adminTrackSubtitle','adminTrackFile','adminTrackCover','adminTrackDuration'].forEach(function(id) { document.getElementById(id).value = ''; });
+  }).catch(function(e) { document.getElementById('adminTrackStatus').textContent = '❌ ' + e.message; });
 }
 function deleteTrack(id) { if (confirm('Удалить трек?')) db.collection('tracks').doc(id).delete(); }
+
 function addToQueue(trackId) {
-var track = tracksData.find(function(t) { return t.id === trackId; }); if (!track) return;
-db.collection('radioQueue').add({ ...track, position: queueData.length, addedAt: firebase.firestore.FieldValue.serverTimestamp() });
+  var track = tracksData.find(function(t) { return t.id === trackId; });
+  if (!track) { alert('⚠️ Трек не найден'); return; }
+  var st = document.getElementById('adminQueueStatus');
+  if (st) { st.textContent = '⏳ Добавляю...'; st.className = 'form-status'; }
+  db.collection('radioQueue').add({
+    title: track.title, subtitle: track.subtitle || 'EVGENII AI',
+    file: track.file, cover: track.cover || '', duration: track.duration || '',
+    position: queueData.length, addedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function() {
+    if (st) { st.textContent = '✅ «' + track.title + '» в очереди эфира!'; st.className = 'form-status success'; setTimeout(function(){ st.textContent = ''; }, 2500); }
+  }).catch(function(e) {
+    if (st) { st.textContent = '❌ Ошибка: ' + e.message; st.className = 'form-status error'; }
+    alert('❌ Не удалось добавить в очередь:\n' + e.message + '\n\n→ Проверь правила Firestore (коллекция radioQueue)');
+  });
 }
 function renderAdminQueue() {
-var list = document.getElementById('adminQueueList'); if (!list) return;
-if (queueData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">Очередь пуста</div>'; return; }
-list.innerHTML = queueData.map(function(t, i) {
-return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;"><div style="font-weight:600;font-size:0.9rem;">' + (i+1) + '. ' + escapeHtml(t.title) + '</div><div style="font-size:0.75rem;color:var(--text-secondary);">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><button class="btn-ghost danger" style="padding:6px 10px;font-size:0.75rem;" onclick="removeFromQueue(\'' + t.id + '\')">✕</button></div>';
-}).join('');
+  var list = document.getElementById('adminQueueList'); if (!list) return;
+  if (queueData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">Очередь пуста</div>'; return; }
+  list.innerHTML = queueData.map(function(t, i) {
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);"><div style="flex:1;"><div style="font-weight:600;font-size:0.9rem;">' + (i+1) + '. ' + escapeHtml(t.title) + '</div><div style="font-size:0.75rem;color:var(--text-secondary);">' + escapeHtml(t.subtitle || 'EVGENII AI') + '</div></div><button class="btn-ghost danger" style="padding:6px 10px;font-size:0.75rem;" onclick="removeFromQueue(\'' + t.id + '\')">✕</button></div>';
+  }).join('');
 }
-function removeFromQueue(id) { db.collection('radioQueue').doc(id).delete(); }
+function removeFromQueue(id) { db.collection('radioQueue').doc(id).delete().catch(function(e) { alert('❌ ' + e.message); }); }
 function saveStreamSettings() {
-var url = document.getElementById('streamUrl').value.trim(), name = document.getElementById('stationName').value.trim(), listeners = parseInt(document.getElementById('fakeListeners').value) || 0;
-db.collection('settings').doc('radio').set({ streamUrl: url, stationName: name, fakeListeners: listeners }, { merge: true }).then(function() { document.getElementById('streamStatus').textContent = '✅ Сохранено'; }).catch(function(e) { document.getElementById('streamStatus').textContent = '❌ ' + e.message; });
+  var url = document.getElementById('streamUrl').value.trim(), name = document.getElementById('stationName').value.trim(), listeners = parseInt(document.getElementById('fakeListeners').value) || 0;
+  db.collection('settings').doc('radio').set({ streamUrl: url, stationName: name, fakeListeners: listeners }, { merge: true }).then(function() { document.getElementById('streamStatus').textContent = '✅ Сохранено'; }).catch(function(e) { document.getElementById('streamStatus').textContent = '❌ ' + e.message; });
 }
 
 // === ЧАТ ===
 var discussionsUnsubscribe = null, discussionsData = [];
 function loadDiscussions() {
-if (!db) return; if (discussionsUnsubscribe) discussionsUnsubscribe();
-discussionsUnsubscribe = db.collection('discussions').orderBy('createdAt', 'desc').limit(100).onSnapshot(function(s) {
-discussionsData = []; s.forEach(function(d) { discussionsData.push({ id: d.id, ...d.data() }); }); renderDiscussions(); renderAdminChat();
-});
+  if (!db) return; if (discussionsUnsubscribe) discussionsUnsubscribe();
+  discussionsUnsubscribe = db.collection('discussions').orderBy('createdAt', 'desc').limit(100).onSnapshot(function(s) {
+    discussionsData = []; s.forEach(function(d) { discussionsData.push({ id: d.id, ...d.data() }); }); renderDiscussions(); renderAdminChat();
+  });
 }
 function renderDiscussions() {
-var list = document.getElementById('discussionsList'), count = document.getElementById('discussionsCount');
-if (discussionsData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:40px 20px;">💬 Пока пусто. Будь первым!</div>'; if (count) count.textContent = '0'; return; }
-if (count) count.textContent = discussionsData.length;
-list.innerHTML = discussionsData.slice().reverse().map(function(d) {
-return '<div class="discussion-item"><div class="discussion-avatar">' + escapeHtml((d.userName || '?')[0].toUpperCase()) + '</div><div class="discussion-bubble"><div class="discussion-author">' + escapeHtml(d.userName) + '</div><div class="discussion-text">' + escapeHtml(d.text) + '</div></div></div>';
-}).join(''); list.scrollTop = list.scrollHeight;
+  var list = document.getElementById('discussionsList'), count = document.getElementById('discussionsCount');
+  if (discussionsData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:40px 20px;">💬 Пока пусто. Будь первым!</div>'; if (count) count.textContent = '0'; return; }
+  if (count) count.textContent = discussionsData.length;
+  list.innerHTML = discussionsData.slice().reverse().map(function(d) {
+    return '<div class="discussion-item"><div class="discussion-avatar">' + escapeHtml((d.userName || '?')[0].toUpperCase()) + '</div><div class="discussion-bubble"><div class="discussion-author">' + escapeHtml(d.userName) + '</div><div class="discussion-text">' + escapeHtml(d.text) + '</div></div></div>';
+  }).join(''); list.scrollTop = list.scrollHeight;
 }
 function renderAdminChat() {
-var list = document.getElementById('adminChatList'); if (!list) return;
-if (discussionsData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет сообщений</div>'; return; }
-list.innerHTML = discussionsData.slice().reverse().map(function(d) {
-return '<div style="padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);margin-bottom:8px;"><div style="font-weight:600;color:var(--accent-cyan);">' + escapeHtml(d.userName) + '</div><div style="font-size:0.85rem;color:var(--text-secondary);">' + escapeHtml(d.text) + '</div></div>';
-}).join('');
+  var list = document.getElementById('adminChatList'); if (!list) return;
+  if (discussionsData.length === 0) { list.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:20px;">Нет сообщений</div>'; return; }
+  list.innerHTML = discussionsData.slice().reverse().map(function(d) {
+    return '<div style="padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;border:1px solid var(--glass-border);margin-bottom:8px;"><div style="font-weight:600;color:var(--accent-cyan);">' + escapeHtml(d.userName) + '</div><div style="font-size:0.85rem;color:var(--text-secondary);">' + escapeHtml(d.text) + '</div></div>';
+  }).join('');
 }
 function sendDiscussion() {
-var input = document.getElementById('discussionInput'), text = input.value.trim(); if (!text) return;
-var userName = localStorage.getItem('evgenii_user') || 'Гость';
-db.collection('discussions').add({ userName: userName, text: text, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function() { input.value = ''; });
+  var input = document.getElementById('discussionInput'), text = input.value.trim(); if (!text) return;
+  var userName = localStorage.getItem('evgenii_user') || 'Гость';
+  db.collection('discussions').add({ userName: userName, text: text, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).then(function() { input.value = ''; });
 }
 document.getElementById('discussionInput').addEventListener('keydown', function(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendDiscussion(); } });
 
 // === КОНТАКТ ===
 document.getElementById('contactForm').addEventListener('submit', function(e) {
-e.preventDefault(); var fd = new FormData(this);
-var msg = '📩 <b>СООБЩЕНИЕ С РАДИО</b>\n👤 ' + fd.get('name') + '\n📞 ' + (fd.get('contact') || '—') + '\n💬 ' + fd.get('message');
-fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg, parse_mode: 'HTML' }) }).then(function(r) { return r.json(); }).then(function(d) {
-if (d.ok) { document.getElementById('formStatus').textContent = '✅ Отправлено!'; document.getElementById('contactForm').reset(); }
-else throw new Error();
-}).catch(function() { document.getElementById('formStatus').textContent = '❌ Ошибка'; });
+  e.preventDefault(); var fd = new FormData(this);
+  var msg = '📩 <b>СООБЩЕНИЕ С РАДИО</b>\n👤 ' + fd.get('name') + '\n📞 ' + (fd.get('contact') || '—') + '\n💬 ' + fd.get('message');
+  fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg, parse_mode: 'HTML' }) }).then(function(r) { return r.json(); }).then(function(d) {
+    if (d.ok) { document.getElementById('formStatus').textContent = '✅ Отправлено!'; document.getElementById('contactForm').reset(); }
+    else throw new Error();
+  }).catch(function() { document.getElementById('formStatus').textContent = '❌ Ошибка'; });
 });
 
 // === АДМИН НАВИГАЦИЯ ===
 function showAdminLogin() { navigateTo('adminPage'); document.getElementById('adminLoginSection').style.display = 'block'; document.getElementById('adminDashboard').classList.remove('active'); }
 function showAdminSubView(v) {
-['adminDashboard','adminStreamView','adminQueueView','adminTracksView','adminChatView'].forEach(function(x) { var el = document.getElementById(x); if (el) el.classList.remove('active'); });
-var t = document.getElementById(v); if (t) t.classList.add('active'); window.scrollTo(0, 0);
+  ['adminDashboard','adminStreamView','adminQueueView','adminTracksView','adminChatView'].forEach(function(x) { var el = document.getElementById(x); if (el) el.classList.remove('active'); });
+  var t = document.getElementById(v); if (t) t.classList.add('active'); window.scrollTo(0, 0);
 }
 function adminLogin() {
-var email = document.getElementById('adminEmailInput').value.trim(), pass = document.getElementById('adminPasswordInput').value;
-firebase.auth().signInWithEmailAndPassword(email, pass).then(function() {
-isAdminLoggedIn = true; document.getElementById('adminLoginSection').style.display = 'none'; showAdminSubView('adminDashboard');
-db.collection('settings').doc('radio').get().then(function(d) {
-if (d.exists) { document.getElementById('streamUrl').value = d.data().streamUrl || ''; document.getElementById('stationName').value = d.data().stationName || ''; document.getElementById('fakeListeners').value = d.data().fakeListeners || 0; }
-});
-}).catch(function(e) { document.getElementById('adminLoginStatus').textContent = '❌ Ошибка входа'; });
+  var email = document.getElementById('adminEmailInput').value.trim(), pass = document.getElementById('adminPasswordInput').value;
+  firebase.auth().signInWithEmailAndPassword(email, pass).then(function() {
+    isAdminLoggedIn = true; document.getElementById('adminLoginSection').style.display = 'none'; showAdminSubView('adminDashboard');
+    db.collection('settings').doc('radio').get().then(function(d) {
+      if (d.exists) { document.getElementById('streamUrl').value = d.data().streamUrl || ''; document.getElementById('stationName').value = d.data().stationName || ''; document.getElementById('fakeListeners').value = d.data().fakeListeners || 0; }
+    });
+  }).catch(function(e) { document.getElementById('adminLoginStatus').textContent = '❌ Ошибка входа'; });
+}
+
+// === ЛИЦЕНЗИЯ И ТЕХ.РАБОТЫ ===
+function isLicenseAccepted() { try { return localStorage.getItem('evgenii_radio_agreement') === 'true'; } catch(e) { return false; } }
+function openLicenseModal(force) {
+  licenseForceMode = force; licenseCheckboxChecked = isLicenseAccepted();
+  var wrapper = document.getElementById('licenseCheckboxWrapper'), checkbox = document.getElementById('licenseCheckbox'), icon = document.getElementById('licenseCheckIcon'), agreeBtn = document.getElementById('licenseAgreeBtn');
+  if (licenseCheckboxChecked) { wrapper.style.borderColor = 'var(--success)'; checkbox.style.background = 'var(--success)'; icon.style.opacity = '1'; agreeBtn.disabled = false; }
+  else { wrapper.style.borderColor = 'var(--glass-border)'; checkbox.style.background = 'transparent'; icon.style.opacity = '0'; agreeBtn.disabled = true; }
+  document.getElementById('licenseModal').classList.add('active'); document.body.style.overflow = 'hidden';
+}
+function closeLicenseModal() { if (licenseForceMode) return; document.getElementById('licenseModal').classList.remove('active'); document.body.style.overflow = ''; }
+function toggleLicenseCheckbox() {
+  licenseCheckboxChecked = !licenseCheckboxChecked;
+  var wrapper = document.getElementById('licenseCheckboxWrapper'), checkbox = document.getElementById('licenseCheckbox'), icon = document.getElementById('licenseCheckIcon'), agreeBtn = document.getElementById('licenseAgreeBtn');
+  if (licenseCheckboxChecked) { wrapper.style.borderColor = 'var(--success)'; checkbox.style.background = 'var(--success)'; icon.style.opacity = '1'; agreeBtn.disabled = false; }
+  else { wrapper.style.borderColor = 'var(--glass-border)'; checkbox.style.background = 'transparent'; icon.style.opacity = '0'; agreeBtn.disabled = true; }
+}
+function acceptLicense() { if (!licenseCheckboxChecked) return; try { localStorage.setItem('evgenii_radio_agreement', 'true'); } catch(e) {} licenseForceMode = false; closeLicenseModal(); }
+
+function loadMaintenanceSettings() {
+  if (!db) return; if (maintenanceUnsubscribe) maintenanceUnsubscribe();
+  maintenanceUnsubscribe = db.collection('settings').doc('radioMaintenance').onSnapshot(function(doc) {
+    siteMaintenance = doc.exists ? (doc.data().siteMode || false) : false;
+    var screen = document.getElementById('siteMaintenanceScreen');
+    if (siteMaintenance && !isAdminLoggedIn) screen.classList.add('active'); else screen.classList.remove('active');
+  });
+}
+function showMaintenanceAdminModal() { document.getElementById('maintenanceAdminModal').classList.add('active'); }
+function closeMaintenanceAdminModal() { document.getElementById('maintenanceAdminModal').classList.remove('active'); }
+function maintenanceAdminLogin() {
+  var email = document.getElementById('maintenanceAdminEmail').value.trim(), pass = document.getElementById('maintenanceAdminPassword').value, status = document.getElementById('maintenanceAdminStatus');
+  if (!email || !pass) { status.textContent = '⚠️ Введите данные'; status.className = 'form-status error'; return; }
+  firebase.auth().signInWithEmailAndPassword(email, pass).then(function() {
+    isAdminLoggedIn = true; closeMaintenanceAdminModal(); loadMaintenanceSettings();
+    var savedName = localStorage.getItem('evgenii_user') || 'Админ'; showMainScreen(savedName); navigateTo('adminPage');
+  }).catch(function() { status.textContent = '❌ Ошибка входа'; status.className = 'form-status error'; });
 }
 
 // === УТИЛИТЫ ===
@@ -710,48 +777,45 @@ function escapeHtml(t) { if (!t) return ''; var d = document.createElement('div'
 function getGreeting(h) { if (h >= 5 && h < 12) return 'ДОБРОЕ УТРО'; if (h >= 12 && h < 17) return 'ДОБРЫЙ ДЕНЬ'; if (h >= 17 && h < 22) return 'ДОБРЫЙ ВЕЧЕР'; return 'ДОБРОЙ НОЧИ'; }
 function getLoginGreeting(h) { if (h >= 5 && h < 12) return 'Доброе утро'; if (h >= 12 && h < 17) return 'Добрый день'; if (h >= 17 && h < 22) return 'Добрый вечер'; return 'Доброй ночи'; }
 function navigateTo(p) {
-var cur = document.querySelector('.page.active'); if (cur) cur.classList.remove('active');
-document.getElementById(p).classList.add('active'); window.scrollTo(0, 0);
-if (p === 'discussionsPage') loadDiscussions();
-if (p === 'adminPage' && !isAdminLoggedIn) showAdminLogin();
+  var cur = document.querySelector('.page.active'); if (cur) cur.classList.remove('active');
+  document.getElementById(p).classList.add('active'); window.scrollTo(0, 0);
+  if (p === 'discussionsPage') loadDiscussions();
+  if (p === 'adminPage' && !isAdminLoggedIn) showAdminLogin();
 }
 function goBack() { navigateTo('homePage'); }
 function copyCardNumber() {
-var num = '2204311007219604', toast = document.getElementById('copyToast');
-if (navigator.clipboard) navigator.clipboard.writeText(num).then(function() { toast.classList.add('show'); setTimeout(function() { toast.classList.remove('show'); }, 2500); });
+  var num = '2204311007219604', toast = document.getElementById('copyToast');
+  if (navigator.clipboard) navigator.clipboard.writeText(num).then(function() { toast.classList.add('show'); setTimeout(function() { toast.classList.remove('show'); }, 2500); });
 }
 
 // === ИНИЦИАЛИЗАЦИЯ ===
 setInterval(function() {
-var s = Math.floor((Date.now() - startTime) / 1000), m = Math.floor(s / 60), sec = s % 60;
-document.getElementById('uptime').textContent = String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+  var s = Math.floor((Date.now() - startTime) / 1000), m = Math.floor(s / 60), sec = s % 60;
+  document.getElementById('uptime').textContent = String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
 }, 1000);
 
 document.getElementById('loginGreeting').textContent = getLoginGreeting(new Date().getHours());
 var saved = localStorage.getItem('evgenii_user');
 if (saved) showMainScreen(saved);
 document.getElementById('loginForm').addEventListener('submit', function(e) {
-e.preventDefault(); var name = document.getElementById('nameInput').value.trim();
-if (name) { localStorage.setItem('evgenii_user', name); showMainScreen(name); }
+  e.preventDefault(); var name = document.getElementById('nameInput').value.trim();
+  if (name) { localStorage.setItem('evgenii_user', name); showMainScreen(name); }
 });
 function showMainScreen(name) {
-document.getElementById('loginScreen').classList.add('hidden');
-document.getElementById('headerName').textContent = name.toUpperCase();
-document.getElementById('headerGreeting').textContent = getGreeting(new Date().getHours());
-initVisualizer(); loadData(); loadMaintenanceSettings();
-if (!isLicenseAccepted()) setTimeout(function() { openLicenseModal(true); }, 400);
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('headerName').textContent = name.toUpperCase();
+  document.getElementById('headerGreeting').textContent = getGreeting(new Date().getHours());
+  initVisualizer(); loadData(); loadMaintenanceSettings();
+  if (!isLicenseAccepted()) setTimeout(function() { openLicenseModal(true); }, 400);
 }
 document.getElementById('logoutBtn').addEventListener('click', function() {
-firebase.auth().signOut().catch(function(){}); localStorage.removeItem('evgenii_user'); location.reload();
+  firebase.auth().signOut().catch(function(){}); localStorage.removeItem('evgenii_user'); location.reload();
 });
 
 audio.addEventListener('play', function() { isRadioPlaying = true; updatePlayButtons(true); animateVisualizer(true); });
 audio.addEventListener('pause', function() { isRadioPlaying = false; updatePlayButtons(false); animateVisualizer(false); });
 audio.addEventListener('ended', function() {
-if (queueData.length > 1) {
-var next = queueData[1];
-if (next && next.file) { playTrack(next); db.collection('radioQueue').doc(queueData[0].id).delete(); }
-}
+  playRadioIndex(radioIndex + 1);
 });
 </script>
 </body>
