@@ -28,9 +28,11 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .st::before{content:'';width:4px;height:16px;background:linear-gradient(to bottom,var(--r),var(--m));border-radius:2px}
 .bp{width:100%;padding:16px;border:none;border-radius:var(--rs);background:linear-gradient(135deg,var(--r),var(--m));color:#fff;font-size:.95rem;font-weight:700;font-family:'Inter';cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .3s;box-shadow:0 4px 20px rgba(255,51,102,.3);display:flex;align-items:center;justify-content:center;gap:8px}
 .bp:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,51,102,.5)}
+.bp:active{transform:scale(.97)}
 .bp:disabled{opacity:.4;cursor:not-allowed}
 .bg2{padding:12px 24px;border:1px solid var(--gb2);border-radius:50px;background:transparent;color:var(--ts);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
 .bg2:hover{border-color:var(--c);color:var(--c);background:rgba(0,240,255,.05)}
+.bg2:active{transform:scale(.97)}
 .bg2.d{border-color:rgba(255,51,102,.3);color:var(--err)}
 .bg2.d:hover{border-color:var(--err);background:rgba(255,51,102,.05)}
 .bg2.s{border-color:rgba(0,255,157,.3);color:var(--ok)}
@@ -48,30 +50,44 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .hb{font-family:'Orbitron';font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:8px}
 .hb a{color:inherit;text-decoration:none}
 .li2{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(255,51,102,.15);border:1px solid var(--r);border-radius:20px;font-size:.65rem;font-weight:800;letter-spacing:2px;color:var(--r)}
-.ld{width:8px;height:8px;background:var(--r);border-radius:50%;animation:lp 1.5s infinite;box-shadow:0 0 10px var(--r)}
+.ld{width:8px;height:8px;background:var(--r);border-radius:50%;animation:lp 1.5s infinite;box-shadow:0 0 10px var(--r);position:relative}
 @keyframes lp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+/* Волны вокруг LIVE-точки */
+.ld::before,.ld::after{content:'';position:absolute;top:50%;left:50%;width:100%;height:100%;background:var(--r);border-radius:50%;transform:translate(-50%,-50%);animation:lpWave 2s infinite;opacity:.6}
+.ld::after{animation-delay:1s}
+@keyframes lpWave{0%{width:8px;height:8px;opacity:.8}100%{width:28px;height:28px;opacity:0}}
 .aob{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(255,255,255,.06);border:1px solid var(--gb2);border-radius:20px;font-size:.65rem;font-weight:800;letter-spacing:2px;color:var(--ts)}
 .hu{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .ug{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;background:linear-gradient(135deg,var(--r),var(--m),var(--g));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .un{font-family:'Orbitron';font-size:.9rem;font-weight:700;color:var(--c)}
+.uinfo{font-size:.65rem;color:var(--ts);letter-spacing:1px}
 .rh{position:relative;padding:40px 24px;text-align:center;margin-bottom:32px;background:linear-gradient(135deg,rgba(255,51,102,.1),rgba(157,0,255,.1));border:1px solid rgba(255,51,102,.2);border-radius:var(--rl);overflow:hidden;transition:all .5s}
 .rh.ao{background:linear-gradient(135deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border-color:var(--gb2)}
 .rt{font-size:2rem;font-weight:900;margin-bottom:8px;background:linear-gradient(135deg,#fff,var(--r),var(--m));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .rs2{color:var(--ts);font-size:.95rem;margin-bottom:24px}
 .vw{height:90px;margin:20px 0;display:flex;align-items:flex-end;justify-content:center;gap:3px}
-.vb{width:4px;background:linear-gradient(to top,var(--r),var(--m),var(--c));border-radius:2px;height:8%;transition:height .15s;box-shadow:0 0 8px rgba(255,51,102,.5)}
-.np{background:rgba(0,0,0,.3);border:1px solid var(--gb2);border-radius:var(--rm);padding:20px;margin:20px 0;display:flex;align-items:center;gap:16px}
-.npc{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;overflow:hidden}
+.vb{width:4px;background:linear-gradient(to top,var(--r),var(--m),var(--c));border-radius:2px;height:8%;transition:height .15s,background .5s;box-shadow:0 0 8px rgba(255,51,102,.5)}
+.vb.ad-mode{background:linear-gradient(to top,var(--g),#ff9500,var(--g));box-shadow:0 0 8px rgba(255,204,0,.5)}
+.np{background:rgba(0,0,0,.3);border:1px solid var(--gb2);border-radius:var(--rm);padding:20px;margin:20px 0;display:flex;align-items:center;gap:16px;position:relative}
+.npc{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;overflow:hidden;transition:transform .3s}
+.npc.loading{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 .npc img{width:100%;height:100%;object-fit:cover}
 .npi{flex:1;text-align:left;min-width:0}
 .npl{font-size:.7rem;color:var(--r);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
-.npt{font-size:1.1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npt{font-size:1.1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.npt.fading{opacity:.3}
 .npa{font-size:.8rem;color:var(--ts)}
-.pbb{width:56px;height:56px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--r),var(--m));color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(255,51,102,.4);transition:all .3s;flex-shrink:0}
+.pbb{width:56px;height:56px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--r),var(--m));color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(255,51,102,.4);transition:all .3s;flex-shrink:0;position:relative}
 .pbb:hover{transform:scale(1.08)}
+.pbb:active{transform:scale(.95)}
 .pbb svg{width:22px;height:22px;fill:#fff}
 .pbb.off{background:rgba(255,255,255,.08);box-shadow:none;cursor:not-allowed;color:var(--ts)}
 .pbb.off svg{fill:var(--ts)}
+.pbb .loader{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#fff;animation:spin 1s linear infinite;display:none}
+.pbb.loading .loader{display:block}
+.pbb.loading svg{opacity:.3}
+@keyframes spin{to{transform:rotate(360deg)}}
 .rst{display:flex;justify-content:center}
 .sc{background:rgba(0,0,0,.3);border:1px solid var(--gb2);border-radius:var(--rs);padding:14px 10px;text-align:center;max-width:220px;width:100%}
 .sv{font-family:'Orbitron';font-size:1.3rem;font-weight:800;color:var(--r);margin-bottom:2px}
@@ -79,6 +95,7 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .bgr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:32px}
 .bi{padding:24px;cursor:pointer;display:flex;flex-direction:column;gap:16px}
 .bi:hover{transform:translateY(-3px)}
+.bi:active{transform:scale(.98)}
 .bic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--gb2)}
 .bit h3{font-size:1.05rem;font-weight:700;font-family:'Inter'}
 .bit p{font-size:.8rem;color:var(--ts)}
@@ -107,17 +124,19 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .din{flex:1;padding:12px 16px;border:1px solid var(--gb2);border-radius:20px;background:rgba(255,255,255,.03);color:var(--t);font-family:'Inter';font-size:.9rem;outline:none;resize:none;min-height:44px;max-height:100px}
 .dsb{width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--r),var(--m));color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .dsb svg{width:18px;height:18px;fill:#fff}
-.sp{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(150%);width:calc(100% - 32px);max-width:600px;padding:16px;z-index:100;border-radius:var(--rl);transition:transform .4s cubic-bezier(.175,.885,.32,1.275)}
+.sp{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(150%);width:calc(100% - 32px);max-width:600px;padding:16px;z-index:100;border-radius:var(--rl);transition:transform .4s cubic-bezier(.175,.885,.32,1.275);touch-action:none}
 .sp.v{transform:translateX(-50%) translateY(0)}
+.sp.expanded{transform:translateX(-50%) translateY(0);padding:24px}
 .ptr{display:flex;align-items:center;gap:12px}
-.pcv{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.pcv{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;transition:transform .3s}
 .pcv img{width:100%;height:100%;object-fit:cover}
 .pdt{flex:1;min-width:0}
 .ptt{font-size:.95rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pta{font-size:.75rem;color:var(--ts)}
 .pct{display:flex;align-items:center;gap:12px}
-.cb{background:none;border:none;color:var(--t);cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center}
+.cb{background:none;border:none;color:var(--t);cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .cb:hover{color:var(--r)}
+.cb:active{transform:scale(.9)}
 .cb.pb{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--r),var(--m));color:#fff;box-shadow:0 4px 15px rgba(255,51,102,.3)}
 .cb.pb svg{width:20px;height:20px;fill:#fff}
 .sf{text-align:center;padding:32px 24px;margin-top:40px;background:linear-gradient(135deg,rgba(255,51,102,.03),rgba(157,0,255,.03));border:1px solid var(--gb2);border-radius:var(--rm);color:var(--ts);font-size:.8rem;line-height:1.8}
@@ -187,6 +206,26 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 .ad-row label{font-size:.85rem;color:var(--ts);min-width:180px}
 .ad-row .fi{max-width:120px}
 .es{text-align:center;padding:30px 20px;color:var(--ts);font-size:.85rem;border:1px dashed var(--gb2);border-radius:12px}
+.es svg{width:80px;height:80px;margin-bottom:12px;opacity:.5}
+.es-title{font-size:1rem;font-weight:600;margin-bottom:6px;color:var(--t)}
+.es-text{font-size:.85rem}
+/* Кастомный модал подтверждения */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:7000;display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--gb2);border-radius:var(--rm);padding:28px;max-width:360px;width:100%;text-align:center;animation:modalPop .3s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes modalPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.modal-title{font-family:'Orbitron';font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--t)}
+.modal-text{font-size:.9rem;color:var(--ts);margin-bottom:24px;line-height:1.5}
+.modal-actions{display:flex;gap:10px;justify-content:center}
+.modal-actions .bg2{flex:1;justify-content:center}
+/* Свайп-индикатор */
+.swipe-hint{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--ts);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.sp.v .swipe-hint{opacity:.6}
+.sp.v:hover .swipe-hint{opacity:1}
+/* Сортировка */
+.sort-row{display:flex;gap:10px;margin-bottom:16px;align-items:center}
+.sort-row label{font-size:.8rem;color:var(--ts);white-space:nowrap}
+.sort-row .fsel{max-width:200px;padding:8px 12px;font-size:.85rem}
 @media (max-width:600px){.rt{font-size:1.6rem}.bgr{gap:10px}.bi{padding:18px}.bic{width:44px;height:44px;font-size:1.3rem}.bit h3{font-size:.95rem}.bit p{font-size:.75rem}.bms{padding:18px;gap:14px}.ag{grid-template-columns:1fr}.ad-stats{grid-template-columns:1fr}.ad-slot{flex-direction:column;align-items:flex-start}.ad-slot-inputs{width:100%;justify-content:space-between}.ad-row{flex-direction:column;align-items:flex-start}.ad-row .fi{max-width:100%}}
 @media (max-width:380px){.bi{padding:14px;gap:12px}.bic{width:40px;height:40px;font-size:1.2rem}.bit h3{font-size:.9rem}.bit p{font-size:.7rem}.bms{padding:14px;gap:12px}}
 </style>
@@ -207,7 +246,11 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 <div class="page active" id="homePage">
 <header class="mh gp">
 <div class="hb"><a href="index.html" title="На основной сайт">←</a> EVGENII<span class="ai-badge">AI</span> <span id="headerLiveBadge"></span></div>
-<div class="hu"><span class="ug" id="headerGreeting">ДОБРЫЙ ВЕЧЕР</span><span class="un" id="headerName">ГОСТЬ</span></div>
+<div class="hu">
+<span class="ug" id="headerGreeting">ДОБРЫЙ ВЕЧЕР</span>
+<span class="un" id="headerName">ГОСТЬ</span>
+<span class="uinfo" id="headerInfo"></span>
+</div>
 </header>
 <div class="rh gp" id="radioHero">
 <div id="airBadgeWrap" style="margin-bottom:16px;"></div>
@@ -221,7 +264,10 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 <div class="npt" id="npTitle">—</div>
 <div class="npa" id="npArtist">EVGENII AI RADIO</div>
 </div>
-<button class="pbb" id="playBtn" onclick="toggleRadio()"><svg viewBox="0 0 24 24" id="mainPlayIcon"><polygon points="5,3 19,12 5,21"/></svg></button>
+<button class="pbb" id="playBtn" onclick="toggleRadio()">
+<svg viewBox="0 0 24 24" id="mainPlayIcon"><polygon points="5,3 19,12 5,21"/></svg>
+<div class="loader"></div>
+</button>
 </div>
 <div class="rst"><div class="sc"><div class="sv" id="uptime">00:00</div><div class="sl">В ЭФИРЕ</div></div></div>
 </div>
@@ -457,6 +503,15 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 </div>
 <div class="gp" style="padding:24px;">
 <h4 style="margin-bottom:16px;font-size:.9rem;">📋 Все треки</h4>
+<div class="sort-row">
+<label>Сортировка:</label>
+<select class="fsel" id="trackSort" onchange="renderAdminTracks()">
+<option value="date">📅 По дате добавления</option>
+<option value="name">🔤 По названию (А-Я)</option>
+<option value="artist">🎤 По исполнителю</option>
+<option value="duration">⏱ По длительности</option>
+</select>
+</div>
 <div id="adminTracksList" style="display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto;"></div>
 </div>
 </div>
@@ -466,6 +521,7 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 </div>
 </div>
 <div class="sp gp" id="stickyPlayer">
+<div class="swipe-hint">↑ развернуть · ↓ свернуть · ← → треки</div>
 <div class="ptr">
 <div class="pcv" id="playerCover">📻</div>
 <div class="pdt"><div class="ptt" id="playerTitle">EVGENII AI RADIO</div><div class="pta" id="playerArtist">LIVE</div></div>
@@ -476,6 +532,19 @@ h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:1px}
 </div>
 <div class="tst" id="toast"></div>
 <audio id="audioPlayer" preload="none"></audio>
+
+<!-- Кастомный модал подтверждения -->
+<div class="modal-overlay" id="confirmModal">
+<div class="modal-box">
+<div class="modal-title" id="modalTitle">Подтверждение</div>
+<div class="modal-text" id="modalText">Вы уверены?</div>
+<div class="modal-actions">
+<button class="bg2" id="modalCancel">Отмена</button>
+<button class="bg2 d" id="modalOk">Подтвердить</button>
+</div>
+</div>
+</div>
+
 <script>
 var firebaseConfig={apiKey:"AIzaSyCw8S1fghfKUMUtNsDFDbz-oFeSkRD_NOk",authDomain:"evgenii-music-b5adf.firebaseapp.com",projectId:"evgenii-music-b5adf",storageBucket:"evgenii-music-b5adf.firebasestorage.app",messagingSenderId:"518513745915",appId:"1:518513745915:web:2d0e8dc9e1e6f37bccb55e"};
 var db=null;
@@ -487,10 +556,77 @@ var radioSettings={streamUrl:'',stationName:'EVGENII AI RADIO',airOn:false,airSt
 var isRadioPlaying=false,currentTrackIndex=-1,currentPlaylist=[],adPlaysToday=0,adPlaysTodayDate='';
 var audio=document.getElementById('audioPlayer'),visualizerInterval=null;
 var toastTimer=null;
+var sessionStart=Date.now();
 
-function toast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='tst s'+(type==='ok'?' ok':type==='err'?' er':'');if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className='tst';},3000);}
-function initVisualizer(){var w=document.getElementById('visualizer');w.innerHTML='';for(var i=0;i<40;i++){var b=document.createElement('div');b.className='vb';w.appendChild(b);}}
-function animateVisualizer(active){var bars=document.querySelectorAll('.vb');if(visualizerInterval)clearInterval(visualizerInterval);if(!active){bars.forEach(function(b){b.style.height='8%';});return;}visualizerInterval=setInterval(function(){bars.forEach(function(b){b.style.height=(Math.random()*80+10)+'%';});},120);}
+// Звук переключения трека (короткий click в base64)
+var clickSound=null;
+try{
+  clickSound=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=");
+  clickSound.volume=0.3;
+}catch(e){}
+
+function playClick(){
+  if(!clickSound)return;
+  try{
+    clickSound.currentTime=0;
+    clickSound.play().catch(function(){});
+  }catch(e){}
+}
+
+function haptic(ms){
+  if(navigator.vibrate){
+    try{navigator.vibrate(ms||10);}catch(e){}
+  }
+}
+
+function toast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='tst s'+(type==='ok'?' ok':type==='err'?' er':'');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.className='tst';},3000);
+}
+
+// Кастомное подтверждение вместо confirm()
+function showConfirm(title,text){
+  return new Promise(function(resolve){
+    var overlay=document.getElementById('confirmModal');
+    document.getElementById('modalTitle').textContent=title;
+    document.getElementById('modalText').textContent=text;
+    overlay.classList.add('show');
+    var okBtn=document.getElementById('modalOk');
+    var cancelBtn=document.getElementById('modalCancel');
+    function cleanup(){
+      overlay.classList.remove('show');
+      okBtn.removeEventListener('click',onOk);
+      cancelBtn.removeEventListener('click',onCancel);
+    }
+    function onOk(){cleanup();resolve(true);}
+    function onCancel(){cleanup();resolve(false);}
+    okBtn.addEventListener('click',onOk);
+    cancelBtn.addEventListener('click',onCancel);
+  });
+}
+
+function initVisualizer(){
+  var w=document.getElementById('visualizer');w.innerHTML='';
+  for(var i=0;i<40;i++){var b=document.createElement('div');b.className='vb';w.appendChild(b);}
+}
+function animateVisualizer(active,isAd){
+  var bars=document.querySelectorAll('.vb');
+  if(visualizerInterval)clearInterval(visualizerInterval);
+  if(!active){
+    bars.forEach(function(b){b.style.height='8%';b.classList.remove('ad-mode');});
+    return;
+  }
+  visualizerInterval=setInterval(function(){
+    bars.forEach(function(b){
+      b.style.height=(Math.random()*80+10)+'%';
+      if(isAd)b.classList.add('ad-mode');
+      else b.classList.remove('ad-mode');
+    });
+  },120);
+}
 function parseDuration(s){if(!s)return 180;var p=String(s).split(':');if(p.length===2){var m=parseInt(p[0]),sec=parseInt(p[1]);if(!isNaN(m)&&!isNaN(sec))return m*60+sec;}return 180;}
 function fmtHMS(s){var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return(h>0?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');}
 
@@ -563,7 +699,12 @@ function findCurrentTrackIndex(){
 
 function updateNowPlaying(track){
   if(!track)return;
-  document.getElementById('npTitle').textContent=track.title;
+  var npTitle=document.getElementById('npTitle');
+  npTitle.classList.add('fading');
+  setTimeout(function(){
+    npTitle.textContent=track.title;
+    npTitle.classList.remove('fading');
+  },150);
   var isAd=track.platform==='ad';
   var adTag=isAd?' <span style="color:var(--g);font-size:.6rem;background:rgba(255,204,0,.15);padding:2px 6px;border-radius:4px;">📢 РЕКЛАМА</span>':'';
   document.getElementById('npArtist').innerHTML=(track.subtitle||'EVGENII AI')+adTag;
@@ -572,17 +713,33 @@ function updateNowPlaying(track){
   pcov.innerHTML=track.cover?'<img src="'+track.cover+'">':'🎵';
   document.getElementById('playerTitle').textContent=track.title;
   document.getElementById('playerArtist').textContent=(track.subtitle||'EVGENII AI');
+  // Визуализатор реагирует на рекламу
+  animateVisualizer(true,isAd);
+}
+function setPlayerLoading(loading){
+  var btn=document.getElementById('playBtn');
+  var cover=document.getElementById('npCover');
+  if(loading){
+    btn.classList.add('loading');
+    cover.classList.add('loading');
+  }else{
+    btn.classList.remove('loading');
+    cover.classList.remove('loading');
+  }
 }
 function playTrack(index,offset){
   if(index<0 || index>=currentPlaylist.length) return;
   var item=currentPlaylist[index];
+  setPlayerLoading(true);
   audio.src=item.data.file;
   audio.currentTime=offset||0;
   audio.play().then(function(){
+    setPlayerLoading(false);
     currentTrackIndex=index;
     updateNowPlaying(item.data);
     updatePlayButtons(true);
-    animateVisualizer(true);
+    if(item.type!=='ad')playClick();
+    haptic(10);
     document.getElementById('stickyPlayer').classList.add('v');
     if(item.type==='ad'){
       adPlaysToday++;
@@ -592,6 +749,7 @@ function playTrack(index,offset){
       toast('🎧 '+item.data.title,'ok');
     }
   }).catch(function(e){
+    setPlayerLoading(false);
     toast('⚠️ '+e.message,'er');
   });
 }
@@ -605,6 +763,7 @@ function airTick(){
     document.getElementById('uptime').textContent='00:00';
   }
   renderAirUI();
+  updateHeaderInfo();
   if(document.getElementById('adminAdsView').classList.contains('a')){updateAdStats();}
 }
 function renderAirUI(){
@@ -627,22 +786,41 @@ function renderAirUI(){
     dot.style.display='none';
   }
 }
+function updateHeaderInfo(){
+  var info=document.getElementById('headerInfo');
+  if(!info)return;
+  var now=new Date();
+  var timeStr=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  var elapsed=Math.floor((Date.now()-sessionStart)/1000);
+  if(elapsed<60){
+    info.textContent=timeStr+' · Только что зашёл';
+  }else{
+    var mins=Math.floor(elapsed/60);
+    info.textContent=timeStr+' · Здесь '+mins+' мин';
+  }
+}
 
 function toggleRadio(){
+  haptic(15);
   if(!radioSettings.airOn){toast('⛔ Эфир сейчас отключён','er');return;}
   if(isRadioPlaying){audio.pause();return;}
   joinAir();
 }
 function joinAir(){
   if(radioSettings.streamUrl){
+    setPlayerLoading(true);
     audio.src=radioSettings.streamUrl;
     audio.play().then(function(){
+      setPlayerLoading(false);
       isRadioPlaying=true;
       updatePlayButtons(true);
-      animateVisualizer(true);
+      animateVisualizer(true,false);
       document.getElementById('stickyPlayer').classList.add('v');
       toast('📡 Подключено к прямому потоку','ok');
-    }).catch(function(e){toast('⚠️ Стрим недоступен: '+e.message,'er');});
+    }).catch(function(e){
+      setPlayerLoading(false);
+      toast('⚠️ Стрим недоступен: '+e.message,'er');
+    });
     return;
   }
   currentPlaylist=buildDeterministicPlaylist();
@@ -713,6 +891,7 @@ function fillAdminAirFields(){
   }
 }
 function toggleAir(){
+  haptic(20);
   if(!db)return;
   var newVal=!radioSettings.airOn;
   var data={airOn:newVal};
@@ -723,6 +902,7 @@ function toggleAir(){
   }).catch(function(e){toast('❌ '+e.code+' — опубликуй правила Firestore!','er');});
 }
 function restartAir(){
+  haptic(20);
   if(!db)return;
   db.collection('settings').doc('radio').set({airOn:true,airStartedAt:Date.now()},{merge:true}).then(function(){
     toast('🔄 Эфир перезапущен с нуля','ok');
@@ -750,6 +930,7 @@ function fillAdSettingsFields(){
   fields.forEach(function(f){var el=document.getElementById(f[0]);if(el){var v=(s[f[1]]&&s[f[1]][f[2]]!==undefined)?s[f[1]][f[2]]:'';el.value=v;}});
 }
 function toggleAdEnabled(){
+  haptic(15);
   radioSettings.adEnabled=!radioSettings.adEnabled;
   var tog=document.getElementById('adEnabledToggle');
   if(radioSettings.adEnabled)tog.classList.add('a');else tog.classList.remove('a');
@@ -788,10 +969,17 @@ function updateAdStats(){
   document.getElementById('adStatToday').textContent=adPlaysToday;
   document.getElementById('adStatTotal').textContent=ads.length;
 }
+
+// SVG для empty states
+var emptySVG='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M35 45 Q50 35 65 45 M35 55 Q50 65 65 55" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
 function renderAdLibrary(){
   var list=document.getElementById('adLibraryList');if(!list)return;
   var ads=getAdTracks();
-  if(ads.length===0){list.innerHTML='<div class="es">Нет рекламных треков. Добавь трек с пометкой «📢 Только реклама» в базе треков.</div>';return;}
+  if(ads.length===0){
+    list.innerHTML='<div class="es">'+emptySVG+'<div class="es-title">Библиотека пуста</div><div class="es-text">Добавь трек с пометкой «📢 Только реклама» в базе треков</div></div>';
+    return;
+  }
   var catNames={morning:'🌅 Утро',day:'☀️ День',evening:'🌆 Вечер',night:'🌙 Ночь',id:'🎯 Идентификатор',generic:'📻 Универсальный'};
   var catClass={morning:'ad-cat-morning',day:'ad-cat-day',evening:'ad-cat-evening',night:'ad-cat-night',id:'ad-cat-id',generic:'ad-cat-generic'};
   list.innerHTML=ads.map(function(t){
@@ -802,39 +990,78 @@ function renderAdLibrary(){
   }).join('');
 }
 function previewAd(id){
+  haptic(10);
   var track=tracksData.find(function(t){return t.id===id;});
   if(!track||!track.file){toast('⚠️ Трек не найден','er');return;}
   audio.pause();audio.src=track.file;audio.currentTime=0;
   audio.play().then(function(){toast('▶ Предпросмотр: '+track.title,'ok');isRadioPlaying=false;updatePlayButtons(false);animateVisualizer(false);}).catch(function(e){toast('⚠️ '+e.message,'er');});
 }
 function playAdNow(id){
+  haptic(20);
   var track=tracksData.find(function(t){return t.id===id;});
   if(!track||!track.file){toast('⚠️ Трек не найден','er');return;}
   if(!radioSettings.airOn){toast('⛔ Сначала запусти эфир','er');return;}
   audio.pause();audio.src=track.file;audio.currentTime=0;
   audio.play().then(function(){
     isRadioPlaying=true;currentTrackIndex=-1;adPlaysToday++;incrementAdPlay(id);
-    updatePlayButtons(true);animateVisualizer(true);document.getElementById('stickyPlayer').classList.add('v');
+    updatePlayButtons(true);animateVisualizer(true,true);document.getElementById('stickyPlayer').classList.add('v');
     updateNowPlaying(track);
     document.getElementById('npArtist').innerHTML=(track.subtitle||'EVGENII AI')+' <span style="color:var(--g);font-size:.6rem;background:rgba(255,204,0,.15);padding:2px 6px;border-radius:4px;">📢 РУЧНОЙ ЗАПУСК</span>';
     toast('🚀 Запущено вручную: '+track.title,'ok');
   }).catch(function(e){toast('⚠️ '+e.message,'er');});
 }
 
-function renderAdminQueue(){var list=document.getElementById('adminQueueList');if(!list)return;if(queueData.length===0){list.innerHTML='<div style="text-align:center;color:var(--ts);padding:20px;">Очередь пуста</div>';return;}list.innerHTML=queueData.map(function(t,i){return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid var(--gb2);"><div style="flex:1;"><div style="font-weight:600;font-size:.9rem;">'+(i+1)+'. '+escapeHtml(t.title)+'</div><div style="font-size:.75rem;color:var(--ts);">'+escapeHtml(t.subtitle||'EVGENII AI')+' · '+(t.duration||'')+'</div></div><button class="bg2 d" style="padding:6px 12px;font-size:.75rem;" onclick="removeFromQueue(\''+t.id+'\')">✕ Удалить</button></div>';}).join('');}
-function removeFromQueue(id){if(!db)return;db.collection('radioQueue').doc(id).delete().then(function(){toast('🗑 Трек удалён из очереди','ok');}).catch(function(e){toast('❌ Удаление заблокировано: '+e.code+' → опубликуй правила Firestore','er');});}
-function clearQueue(){if(!db)return;if(queueData.length===0){toast('Очередь уже пуста');return;}if(!confirm('Удалить ВСЕ '+queueData.length+' треков из очереди?'))return;var promises=queueData.map(function(t){return db.collection('radioQueue').doc(t.id).delete();});Promise.all(promises).then(function(){toast('🗑 Очередь полностью очищена','ok');}).catch(function(e){toast('❌ '+e.code+' → опубликуй правила Firestore','er');});}
+function renderAdminQueue(){
+  var list=document.getElementById('adminQueueList');if(!list)return;
+  if(queueData.length===0){
+    list.innerHTML='<div class="es">'+emptySVG+'<div class="es-title">Очередь пуста</div><div class="es-text">Добавь треки из базы, чтобы запустить эфир</div></div>';
+    return;
+  }
+  list.innerHTML=queueData.map(function(t,i){return '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid var(--gb2);"><div style="flex:1;"><div style="font-weight:600;font-size:.9rem;">'+(i+1)+'. '+escapeHtml(t.title)+'</div><div style="font-size:.75rem;color:var(--ts);">'+escapeHtml(t.subtitle||'EVGENII AI')+' · '+(t.duration||'')+'</div></div><button class="bg2 d" style="padding:6px 12px;font-size:.75rem;" onclick="removeFromQueue(\''+t.id+'\')">✕ Удалить</button></div>';}).join('');
+}
+function removeFromQueue(id){
+  haptic(15);
+  if(!db)return;
+  db.collection('radioQueue').doc(id).delete().then(function(){toast('🗑 Трек удалён из очереди','ok');}).catch(function(e){toast('❌ Удаление заблокировано: '+e.code+' → опубликуй правила Firestore','er');});
+}
+async function clearQueue(){
+  if(!db)return;
+  if(queueData.length===0){toast('Очередь уже пуста');return;}
+  var ok=await showConfirm('🗑 Очистить очередь?','Удалить ВСЕ '+queueData.length+' треков из очереди? Это действие нельзя отменить.');
+  if(!ok)return;
+  haptic(30);
+  var promises=queueData.map(function(t){return db.collection('radioQueue').doc(t.id).delete();});
+  Promise.all(promises).then(function(){toast('🗑 Очередь полностью очищена','ok');}).catch(function(e){toast('❌ '+e.code+' → опубликуй правила Firestore','er');});
+}
 function addToQueue(trackId){
+  haptic(10);
   var track=tracksData.find(function(t){return t.id===trackId;});
   if(!track){toast('⚠️ Трек не найден','er');return;}
   if(track.platform==='ad'){toast('⚠️ Рекламные треки не добавляются в очередь вручную — они ротациятся автоматически','er');return;}
   db.collection('radioQueue').add({title:track.title,subtitle:track.subtitle||'EVGENII AI',file:track.file,cover:track.cover||'',duration:track.duration||'',platform:track.platform||'radio',position:queueData.length,addedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){toast('✅ «'+track.title+'» добавлен в очередь','ok');}).catch(function(e){toast('❌ '+e.code+' → опубликуй правила Firestore','er');});
 }
 
+function getSortedTracks(){
+  var sort=document.getElementById('trackSort');
+  var mode=sort?sort.value:'date';
+  var arr=tracksData.slice();
+  if(mode==='name'){
+    arr.sort(function(a,b){return (a.title||'').localeCompare(b.title||'');});
+  }else if(mode==='artist'){
+    arr.sort(function(a,b){return (a.subtitle||'').localeCompare(b.subtitle||'');});
+  }else if(mode==='duration'){
+    arr.sort(function(a,b){return parseDuration(a.duration)-parseDuration(b.duration);});
+  }
+  return arr;
+}
 function renderAdminTracks(){
   var list=document.getElementById('adminTracksList');if(!list)return;
-  if(tracksData.length===0){list.innerHTML='<div style="text-align:center;color:var(--ts);padding:20px;">Нет треков для радио</div>';return;}
-  list.innerHTML=tracksData.map(function(t){
+  var arr=getSortedTracks();
+  if(arr.length===0){
+    list.innerHTML='<div class="es">'+emptySVG+'<div class="es-title">Нет треков</div><div class="es-text">Добавь первый трек выше, чтобы начать эфир</div></div>';
+    return;
+  }
+  list.innerHTML=arr.map(function(t){
     var platformBadge='';
     if(t.platform==='ad'){var cat=t.adCategory||'generic';var catNames={morning:'🌅',day:'☀️',evening:'🌆',night:'🌙',id:'🎯',generic:'📻'};platformBadge=' <span style="color:var(--g);font-size:.65rem;background:rgba(255,204,0,.1);padding:2px 6px;border-radius:4px;">📢 '+(catNames[cat]||'📢')+'</span>';}
     else if(t.platform==='both')platformBadge=' <span style="color:var(--c);font-size:.65rem;background:rgba(0,240,255,.1);padding:2px 6px;border-radius:4px;">🌍 ВЕЗДЕ</span>';
@@ -855,7 +1082,12 @@ function addTrack(){
     ['adminTrackTitle','adminTrackSubtitle','adminTrackFile','adminTrackCover','adminTrackDuration'].forEach(function(id){document.getElementById(id).value='';});
   }).catch(function(e){document.getElementById('adminTrackStatus').textContent='❌ '+e.code;document.getElementById('adminTrackStatus').className='fst er';});
 }
-function deleteTrack(id){if(!confirm('Удалить трек из базы?'))return;db.collection('tracks').doc(id).delete().catch(function(e){toast('❌ '+e.code,'er');});}
+async function deleteTrack(id){
+  var ok=await showConfirm('🗑 Удалить трек?','Этот трек будет удалён из базы. Действие нельзя отменить.');
+  if(!ok)return;
+  haptic(20);
+  db.collection('tracks').doc(id).delete().catch(function(e){toast('❌ '+e.code,'er');});
+}
 document.getElementById('adminTrackPlatform').addEventListener('change',function(){
   var f=document.getElementById('adCategoryField');
   if(this.value==='ad'){f.style.display='block';}else{f.style.display='none';}
@@ -863,12 +1095,38 @@ document.getElementById('adminTrackPlatform').addEventListener('change',function
 
 var discussionsUnsubscribe=null,discussionsData=[];
 function loadDiscussions(){if(!db)return;if(discussionsUnsubscribe)discussionsUnsubscribe();discussionsUnsubscribe=db.collection('discussions').orderBy('createdAt','desc').limit(100).onSnapshot(function(s){discussionsData=[];s.forEach(function(d){discussionsData.push({id:d.id,...d.data()});});renderDiscussions();renderAdminChat();});}
-function renderDiscussions(){var list=document.getElementById('discussionsList'),count=document.getElementById('discussionsCount');if(discussionsData.length===0){list.innerHTML='<div style="text-align:center;color:var(--ts);padding:40px 20px;">💬 Пока пусто. Будь первым!</div>';if(count)count.textContent='0';return;}if(count)count.textContent=discussionsData.length;list.innerHTML=discussionsData.slice().reverse().map(function(d){return '<div class="di"><div class="dav">'+escapeHtml((d.userName||'?')[0].toUpperCase())+'</div><div class="db"><div class="dau">'+escapeHtml(d.userName)+'</div><div class="dtx">'+escapeHtml(d.text)+'</div></div></div>';}).join('');list.scrollTop=list.scrollHeight;}
-function renderAdminChat(){var list=document.getElementById('adminChatList');if(!list)return;if(discussionsData.length===0){list.innerHTML='<div style="text-align:center;color:var(--ts);padding:20px;">Нет сообщений</div>';return;}list.innerHTML=discussionsData.slice().reverse().map(function(d){return '<div style="padding:12px;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid var(--gb2);margin-bottom:8px;"><div style="font-weight:600;color:var(--c);">'+escapeHtml(d.userName)+'</div><div style="font-size:.85rem;color:var(--ts);">'+escapeHtml(d.text)+'</div></div>';}).join('');}
-function sendDiscussion(){var input=document.getElementById('discussionInput'),text=input.value.trim();if(!text)return;db.collection('discussions').add({userName:localStorage.getItem('evgenii_user')||'Гость',text:text,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){input.value='';}).catch(function(e){toast('❌ '+e.code,'er');});}
+function renderDiscussions(){
+  var list=document.getElementById('discussionsList'),count=document.getElementById('discussionsCount');
+  if(discussionsData.length===0){
+    list.innerHTML='<div class="es">'+emptySVG+'<div class="es-title">Чат пуст</div><div class="es-text">💬 Будь первым — напиши сообщение!</div></div>';
+    if(count)count.textContent='0';return;
+  }
+  if(count)count.textContent=discussionsData.length;
+  list.innerHTML=discussionsData.slice().reverse().map(function(d){return '<div class="di"><div class="dav">'+escapeHtml((d.userName||'?')[0].toUpperCase())+'</div><div class="db"><div class="dau">'+escapeHtml(d.userName)+'</div><div class="dtx">'+escapeHtml(d.text)+'</div></div></div>';}).join('');
+  list.scrollTop=list.scrollHeight;
+}
+function renderAdminChat(){
+  var list=document.getElementById('adminChatList');if(!list)return;
+  if(discussionsData.length===0){
+    list.innerHTML='<div class="es">'+emptySVG+'<div class="es-title">Нет сообщений</div><div class="es-text">Чат пока пуст</div></div>';
+    return;
+  }
+  list.innerHTML=discussionsData.slice().reverse().map(function(d){return '<div style="padding:12px;background:rgba(0,0,0,.2);border-radius:8px;border:1px solid var(--gb2);margin-bottom:8px;"><div style="font-weight:600;color:var(--c);">'+escapeHtml(d.userName)+'</div><div style="font-size:.85rem;color:var(--ts);">'+escapeHtml(d.text)+'</div></div>';}).join('');
+}
+function sendDiscussion(){
+  haptic(10);
+  var input=document.getElementById('discussionInput'),text=input.value.trim();if(!text)return;
+  db.collection('discussions').add({userName:localStorage.getItem('evgenii_user')||'Гость',text:text,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){input.value='';}).catch(function(e){toast('❌ '+e.code,'er');});
+}
 document.getElementById('discussionInput').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendDiscussion();}});
 
-document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(this);var msg='📩 <b>С РАДИО</b>\n👤 '+fd.get('name')+'\n📞 '+(fd.get('contact')||'—')+'\n💬 '+fd.get('message');fetch('https://api.telegram.org/bot'+TBT+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TCI,text:msg,parse_mode:'HTML'})}).then(function(r){return r.json();}).then(function(d){if(d.ok){document.getElementById('formStatus').textContent='✅ Отправлено!';document.getElementById('contactForm').reset();}else throw new Error();}).catch(function(){document.getElementById('formStatus').textContent='❌ Ошибка (нужен VPN?)';});});
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  haptic(20);
+  var fd=new FormData(this);
+  var msg='📩 <b>С РАДИО</b>\n👤 '+fd.get('name')+'\n📞 '+(fd.get('contact')||'—')+'\n💬 '+fd.get('message');
+  fetch('https://api.telegram.org/bot'+TBT+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TCI,text:msg,parse_mode:'HTML'})}).then(function(r){return r.json();}).then(function(d){if(d.ok){document.getElementById('formStatus').textContent='✅ Отправлено!';document.getElementById('contactForm').reset();}else throw new Error();}).catch(function(){document.getElementById('formStatus').textContent='❌ Ошибка (нужен VPN?)';});
+});
 
 function showAdminLogin(){navigateTo('adminPage');document.getElementById('adminLoginSection').style.display='block';document.getElementById('adminDashboard').classList.remove('a');}
 function showAdminSubView(v){
@@ -878,6 +1136,7 @@ function showAdminSubView(v){
   var t=document.getElementById(v);if(t)t.classList.add('a');
   if(v==='adminAirView')fillAdminAirFields();
   if(v==='adminAdsView'){fillAdSettingsFields();renderAdLibrary();}
+  if(v==='adminTracksView')renderAdminTracks();
   window.scrollTo(0,0);
 }
 function adminLogin(){
@@ -909,16 +1168,71 @@ function navigateTo(p){
   if(p==='adminPage'&&!isAdminLoggedIn)showAdminLogin();
 }
 function goBack(){navigateTo('homePage');}
-function copyCardNumber(){var num='2204311007219604';if(navigator.clipboard)navigator.clipboard.writeText(num).then(function(){toast('✅ Номер скопирован','ok');});}
+function copyCardNumber(){
+  haptic(15);
+  var num='2204311007219604';
+  if(navigator.clipboard)navigator.clipboard.writeText(num).then(function(){toast('✅ Номер скопирован','ok');});
+}
 
-audio.addEventListener('play',function(){isRadioPlaying=true;updatePlayButtons(true);animateVisualizer(true);});
-audio.addEventListener('pause',function(){isRadioPlaying=false;updatePlayButtons(false);animateVisualizer(false);});
+// Свайп-жесты на плеере
+(function(){
+  var player=document.getElementById('stickyPlayer');
+  var startX=0,startY=0,startTime=0;
+  player.addEventListener('touchstart',function(e){
+    startX=e.touches[0].clientX;
+    startY=e.touches[0].clientY;
+    startTime=Date.now();
+  },{passive:true});
+  player.addEventListener('touchend',function(e){
+    var endX=e.changedTouches[0].clientX;
+    var endY=e.changedTouches[0].clientY;
+    var dx=endX-startX;
+    var dy=endY-startY;
+    var dt=Date.now()-startTime;
+    if(dt>500)return; // слишком долгий тап
+    var absX=Math.abs(dx),absY=Math.abs(dy);
+    if(absX<30 && absY<30)return; // это просто тап
+    if(absY>absX){
+      // Вертикальный свайп
+      if(dy<0){
+        // Вверх — развернуть
+        player.classList.add('expanded');
+        haptic(10);
+      }else{
+        // Вниз — свернуть
+        player.classList.remove('expanded');
+        haptic(10);
+      }
+    }else{
+      // Горизонтальный свайп — переключение треков
+      if(dx<0){
+        // Влево — следующий
+        if(currentPlaylist.length>0){
+          var nextIdx=(currentTrackIndex+1)%currentPlaylist.length;
+          playTrack(nextIdx,0);
+        }
+      }else{
+        // Вправо — предыдущий
+        if(currentPlaylist.length>0){
+          var prevIdx=(currentTrackIndex-1+currentPlaylist.length)%currentPlaylist.length;
+          playTrack(prevIdx,0);
+        }
+      }
+    }
+  },{passive:true});
+})();
+
+audio.addEventListener('play',function(){isRadioPlaying=true;updatePlayButtons(true);});
+audio.addEventListener('pause',function(){isRadioPlaying=false;updatePlayButtons(false);});
+audio.addEventListener('waiting',function(){setPlayerLoading(true);});
+audio.addEventListener('canplay',function(){setPlayerLoading(false);});
 audio.addEventListener('ended',function(){
   if(currentPlaylist.length===0)return;
   var nextIndex=(currentTrackIndex+1)%currentPlaylist.length;
   playTrack(nextIndex,0);
 });
 audio.addEventListener('error',function(){
+  setPlayerLoading(false);
   if(isRadioPlaying && currentPlaylist.length>0){
     toast('⚠️ Трек не загрузился — пропускаю','er');
     var nextIndex=(currentTrackIndex+1)%currentPlaylist.length;
